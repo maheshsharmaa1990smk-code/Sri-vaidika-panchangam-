@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>శ్రీ వైదిక పంచాంగం</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#7a2e00" />
+  <!-- సూర్యోదయం / సూర్యాస్తమయం కోసం -->
+  <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.min.js"></script>
+  <!-- తిథి / నక్షత్రం / యోగం / కరణం కోసం -->
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Telugu", sans-serif;
+      background: #f6f2e9;
+      color: #222;
+      margin: 0;
+      padding: 16px;
+    }
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 1.6rem; margin: 0 0 6px; color: #7a2e00; text-align: center; }
+    .status { font-size: 0.9rem; color: #555; margin-bottom: 14px; text-align: center; }
+    .controls { display: grid; gap: 10px; margin-bottom: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .search-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    input, button {
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #d4c7b0;
+    }
+    button {
+      background: #7a2e00;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { background: #e8dcc6; color: #3a2410; }
+    button.whatsapp { background: #25D366; color: #fff; width: 100%; margin-top: 8px; font-size: 1.05rem; }
+    .card {
+      background: #fbf8f2;
+      border: 1px solid #eadec8;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .label { font-size: 0.85rem; color: #666; }
+    .value { font-size: 1.2rem; font-weight: 700; margin-top: 4px; color: #2b1a0e; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>🕉️ శ్రీ వైదిక పంచాంగం</h1>
+    <div class="status" id="status">నగరం పేరు టైప్ చేసి వెతకండి లేదా GPS వాడండి.</div>
+
+    <div class="controls">
+      <div class="search-row">
+        <input type="text" id="cityInput" placeholder="City (e.g. Hyderabad, London, NY)" />
+        <button class="secondary" id="cityBtn">వెతుకు</button>
+      </div>
+      <div class="row">
+        <input type="date" id="dateInput" />
+        <button class="secondary" id="gpsBtn">నా లొకేషన్ (GPS)</button>
+      </div>
+      <div class="row">
+        <input type="number" step="any" id="latInput" value="17.3850" placeholder="Latitude" />
+        <input type="number" step="any" id="lngInput" value="78.4867" placeholder="Longitude" />
+      </div>
+      <input type="text" id="tzInput" value="Asia/Kolkata" placeholder="Timezone" />
+      <button id="calcBtn">పంచాంగం చూపించు</button>
+    </div>
+
+    <div class="card">
+      <div class="label">వారం</div>
+      <div class="value" id="vara">-</div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="label">సూర్యోదయం</div>
+        <div class="value" id="sunrise">-</div>
+      </div>
+      <div class="card">
+        <div class="label">సూర్యాస్తమయం</div>
+        <div class="value" id="sunset">-</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="label">తిథి</div>
+        <div class="value" id="tithi">-</div>
+      </div>
+      <div class="card">
+        <div class="label">నక్షత్రం</div>
+        <div class="value" id="nakshatra">-</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <div class="label">యోగం</div>
+        <div class="value" id="yoga">-</div>
+      </div>
+      <div class="card">
+        <div class="label">కరణం</div>
+        <div class="value" id="karana">-</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">రాహుకాలం</div>
+      <div class="value" id="rahu">-</div>
+    </div>
+    <div class="card">
+      <div class="label">యమగండం</div>
+      <div class="value" id="yama">-</div>
+    </div>
+    <div class="card">
+      <div class="label">గుళిక కాలం</div>
+      <div class="value" id="gulika">-</div>
+    </div>
+
+    <button class="whatsapp" id="shareBtn">WhatsApp లో షేర్ చేయండి</button>
+  </div>
+
+  <script>
+    const TELUGU_DAYS = [
+      "ఆదివారం", "సోమవారం", "మంగళవారం", "బుధవారం",
+      "గురువారం", "శుక్రవారం", "శనివారం"
+    ];
+
+    const TITHIS = [
+      "శుక్ల పాడ్యమి","శుక్ల విదియ","శుక్ల తదియ","శుక్ల చవితి","శుక్ల పంచమి",
+      "శుక్ల షష్ఠి","శుక్ల సప్తమి","శుక్ల అష్టమి","శుక్ల నవమి","శుక్ల దశమి",
+      "శుక్ల ఏకాదశి","శుక్ల ద్వాదశి","శుక్ల త్రయోదశి","శుక్ల చతుర్దశి","పౌర్ణమి",
+      "కృష్ణ పాడ్యమి","కృష్ణ విదియ","కృష్ణ తదియ","కృష్ణ చవితి","కృష్ణ పంచమి",
+      "కృష్ణ షష్ఠి","కృష్ణ సప్తమి","కృష్ణ అష్టమి","కృష్ణ నవమి","కృష్ణ దశమి",
+      "కృష్ణ ఏకాదశి","కృష్ణ ద్వాదశి","కృష్ణ త్రయోదశి","కృష్ణ చతుర్దశి","అమావాస్య"
+    ];
+
+    const NAKSHATRAS = [
+      "అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆర్ద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష",
+      "మఖ","పుబ్బ","ఉత్తర","హస్త","చిత్త","స్వాతి","విశాఖ","అనూరాధ","జ్యేష్ఠ",
+      "మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"
+    ];
+
+    const YOGAS = [
+      "విష్కంభ","ప్రీతి","ఆయుష్మాన్","సౌభాగ్య","శోభన","అతిగండ","సుకర్మ","ధృతి","శూల","గండ",
+      "వృద్ధి","ధ్రువ","వ్యాఘాత","హర్షణ","వజ్ర","సిద్ధి","వ్యతీపాత","వరీయాన్","పరిఘ","శివ",
+      "సిద్ధ","సాధ్య","శుభ","శుక్ల","బ్రహ్మ","ఐంద్ర","వైధృతి"
+    ];
+
+    const KARANAS = [
+      "బవ","బాలవ","కౌలవ","తైతుల","గరజ","వణిజ","విష్టి (భద్ర)"
+    ];
+
+    const RAHU_SLOT   = { 0: 8, 1: 2, 2: 7, 3: 5, 4: 6, 5: 4, 6: 3 };
+    const YAMA_SLOT   = { 0: 5, 1: 4, 2: 3, 3: 2, 4: 1, 5: 7, 6: 6 };
+    const GULIKA_SLOT = { 0: 7, 1: 6, 2: 5, 3: 4, 4: 3, 5: 2, 6: 1 };
+
+    const cityInput = document.getElementById("cityInput");
+    const dateInput = document.getElementById("dateInput");
+    const latInput  = document.getElementById("latInput");
+    const lngInput  = document.getElementById("lngInput");
+    const tzInput   = document.getElementById("tzInput");
+    const statusEl  = document.getElementById("status");
+
+    dateInput.value = new Date().toISOString().slice(0, 10);
+
+    function norm360(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function getLahiriAyanamsa(date) {
+      const year = date.getUTCFullYear() + (date.getUTCMonth() / 12);
+      return 23.85 + (year - 2000) * 0.01396;
+    }
+
+    function getKaranaName(halfIndex60) {
+      if (halfIndex60 === 0) return "కింస్తుఘ్న";
+      if (halfIndex60 === 57) return "శకుని";
+      if (halfIndex60 === 58) return "చతుష్పాద";
+      if (halfIndex60 === 59) return "నాగ";
+      return KARANAS[(halfIndex60 - 1) % 7];
+    }
+
+    function formatTime(date, timeZone) {
+      try {
+        return new Intl.DateTimeFormat("en-US", {
+          hour: "2-digit", minute: "2-digit", hour12: true, timeZone
+        }).format(date);
+      } catch {
+        return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+    }
+
+    function getSlotRange(sunriseMs, sunsetMs, slot) {
+      const part = (sunsetMs - sunriseMs) / 8;
+      return {
+        start: new Date(sunriseMs + (slot - 1) * part),
+        end: new Date(sunriseMs + slot * part)
+      };
+    }
+
+    function updatePanchangam(anchorDate) {
+      if (typeof Astronomy === "undefined") {
+        document.getElementById("tithi").textContent = "Astro load కాలేదు";
+        return;
+      }
+
+      const astroTime = Astronomy.MakeTime(anchorDate);
+      const sunVec = Astronomy.GeoVector("Sun", astroTime, true);
+      const moonVec = Astronomy.GeoVector("Moon", astroTime, true);
+
+      const sunLon = norm360(Astronomy.Ecliptic(sunVec).elon);
+      const moonLon = norm360(Astronomy.Ecliptic(moonVec).elon);
+
+      const aya = getLahiriAyanamsa(anchorDate);
+      const sunSid = norm360(sunLon - aya);
+      const moonSid = norm360(moonLon - aya);
+
+      const diff = norm360(moonLon - sunLon);
+      const tithiIdx = Math.floor(diff / 12);
+      const karanaHalfIdx = Math.floor(diff / 6);
+      const nakIdx = Math.floor(moonSid / (360 / 27));
+      const yogaIdx = Math.floor(norm360(sunSid + moonSid) / (360 / 27));
+
+      document.getElementById("tithi").textContent = TITHIS[tithiIdx] || "-";
+      document.getElementById("nakshatra").textContent = NAKSHATRAS[nakIdx] || "-";
+      document.getElementById("yoga").textContent = YOGAS[yogaIdx] || "-";
+      document.getElementById("karana").textContent = getKaranaName(karanaHalfIdx);
+    }
+
+    function calculate() {
+      const [y, m, d] = dateInput.value.split("-").map(Number);
+      const lat = parseFloat(latInput.value);
+      const lng = parseFloat(lngInput.value);
+      const tz  = tzInput.value.trim() || Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+      if (!y || !m || !d || Number.isNaN(lat) || Number.isNaN(lng)) {
+        statusEl.textContent = "సరైన తేదీ మరియు Latitude/Longitude ఇవ్వండి.";
+        return;
+      }
+
+      const anchor = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+      const times = SunCalc.getTimes(anchor, lat, lng);
+      const weekday = anchor.getUTCDay();
+
+      document.getElementById("vara").textContent = TELUGU_DAYS[weekday];
+      document.getElementById("sunrise").textContent = formatTime(times.sunrise, tz);
+      document.getElementById("sunset").textContent  = formatTime(times.sunset, tz);
+
+      const sMs = times.sunrise.getTime(), eMs = times.sunset.getTime();
+      const r  = getSlotRange(sMs, eMs, RAHU_SLOT[weekday]);
+      const yk = getSlotRange(sMs, eMs, YAMA_SLOT[weekday]);
+      const g  = getSlotRange(sMs, eMs, GULIKA_SLOT[weekday]);
+
+      document.getElementById("rahu").textContent   = `${formatTime(r.start, tz)} - ${formatTime(r.end, tz)}`;
+      document.getElementById("yama").textContent   = `${formatTime(yk.start, tz)} - ${formatTime(yk.end, tz)}`;
+      document.getElementById("gulika").textContent = `${formatTime(g.start, tz)} - ${formatTime(g.end, tz)}`;
+
+      updatePanchangam(times.sunrise);
+
+      statusEl.textContent = `Timezone: ${tz} | Lat: ${lat.toFixed(2)}, Lng: ${lng.toFixed(2)}`;
+    }
+
+    async function searchCity() {
+      const q = cityInput.value.trim();
+      if (!q) return;
+      statusEl.textContent = "నగరం వివరాలు వెతుకుతోంది...";
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1`);
+        const data = await res.json();
+        if (!data.results || !data.results.length) {
+          statusEl.textContent = "నగరం దొరకలేదు. వేరే పేరు ప్రయత్నించండి.";
+          return;
+        }
+        const place = data.results[0];
+        latInput.value = place.latitude;
+        lngInput.value = place.longitude;
+        if (place.timezone) tzInput.value = place.timezone;
+        calculate();
+        statusEl.textContent = `${place.name}, ${place.country || ""} (${place.timezone || ""})`;
+      } catch {
+        statusEl.textContent = "నగరం సెర్చ్ చేయడంలో సమస్య వచ్చింది.";
+      }
+    }
+
+    document.getElementById("cityBtn").addEventListener("click", searchCity);
+    document.getElementById("calcBtn").addEventListener("click", calculate);
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        statusEl.textContent = "GPS సపోర్ట్ లేదు. City పేరు సెర్చ్ చేయండి.";
+        return;
+      }
+      statusEl.textContent = "GPS లొకేషన్ తీసుకుంటోంది...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          latInput.value = pos.coords.latitude.toFixed(4);
+          lngInput.value = pos.coords.longitude.toFixed(4);
+          tzInput.value  = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          calculate();
+        },
+        (err) => {
+          statusEl.textContent = `GPS బ్లాక్ అయింది (${err.message}). City పేరు టైప్ చేసి వెతకండి.`;
+        },
+        { enableHighAccuracy: false, timeout: 10000 }
+      );
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const text = [
+        `🕉️ *శ్రీ వైదిక పంచాంగం*`,
+        `📅 తేదీ: ${dateInput.value}`,
+        `🗓️ వారం: ${document.getElementById("vara").textContent}`,
+        `🌙 తిథి: ${document.getElementById("tithi").textContent}`,
+        `⭐ నక్షత్రం: ${document.getElementById("nakshatra").textContent}`,
+        `🧘 యోగం: ${document.getElementById("yoga").textContent}`,
+        `⏳ కరణం: ${document.getElementById("karana").textContent}`,
+        `🌅 సూర్యోదయం: ${document.getElementById("sunrise").textContent}`,
+        `🌇 సూర్యాస్తమయం: ${document.getElementById("sunset").textContent}`,
+        `⚠️ రాహుకాలం: ${document.getElementById("rahu").textContent}`
+      ].join("\n");
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
