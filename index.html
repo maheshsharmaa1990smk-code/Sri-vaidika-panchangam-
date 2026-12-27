@@ -45,28 +45,16 @@
     .app-title { font-size: 1.08rem; font-weight: 700; color: var(--gold-light); display: flex; align-items: center; gap: 6px; }
     .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .lang-select, .install-btn {
-      background: rgba(255,255,255,0.16);
-      color: #FFF8E7;
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.8rem;
-      font-family: inherit;
-      cursor: pointer;
+      background: rgba(255,255,255,0.16); color: #FFF8E7; border: 1px solid var(--gold);
+      border-radius: 8px; padding: 5px 8px; font-size: 0.8rem; font-family: inherit; cursor: pointer;
     }
     .install-btn { background: var(--gold); color: var(--maroon-dark); font-weight: 700; }
     .lang-select option { background: var(--maroon-dark); color: #FFF8E7; }
     .location-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.8rem; color: #F5E6CA; gap: 8px; flex-wrap: wrap; }
     .loc-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .loc-select, .loc-btn {
-      background: rgba(255,255,255,0.12);
-      color: #F5E6CA;
-      border: 1px dashed rgba(200,155,60,0.75);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.78rem;
-      font-family: inherit;
-      cursor: pointer;
+      background: rgba(255,255,255,0.12); color: #F5E6CA; border: 1px dashed rgba(200,155,60,0.75);
+      border-radius: 6px; padding: 3px 8px; font-size: 0.78rem; font-family: inherit; cursor: pointer;
     }
     .loc-select option { background: var(--maroon-dark); color: #fff; }
     .live-loc-badge { font-size: 0.76rem; color: var(--gold-light); font-weight: 600; }
@@ -77,23 +65,12 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
     .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--maroon);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
+      font-size: 1rem; font-weight: 700; color: var(--maroon); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 6px;
     }
     .date-controls {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -207,7 +184,6 @@
   </header>
 
   <main class="container">
-    <!-- TAB 1: PANCHANGAM -->
     <section id="tab-panchangam" class="tab-page active">
       <div class="date-controls">
         <button class="btn-icon" onclick="shiftDate(-1)">❮</button>
@@ -273,7 +249,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: CALENDAR -->
     <section id="tab-calendar" class="tab-page">
       <div class="card">
         <div class="cal-header">
@@ -283,17 +258,13 @@
         </div>
         <div class="cal-grid" id="calWeekdays"></div>
         <div class="cal-grid" id="calDays"></div>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px; text-align:center;">
-          ఏ తేదీపైనైనా క్లిక్ చేసి ఆ రోజు తిథి, నక్షత్రం మరియు ముహూర్తాలు చూడండి.
-        </p>
       </div>
     </section>
 
-    <!-- TAB 3: VEDAS, HOMAMS, SUKTAS, ASHTOTTARAMS -->
     <section id="tab-mantras" class="tab-page">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <strong style="color:var(--maroon); font-size:1.05rem;">4 వేదాలు • హోమాలు • సూక్తాలు • అష్టోత్తరాలు</strong>
-        <button class="btn-primary btn-sm" onclick="openAddModal()">+ కొత్త మంత్రం</button>
+        <button class="btn-primary btn-sm" onclick="openAddModal()">+ నా స్వంత మంత్రం</button>
       </div>
       <input type="text" id="mantraSearch" class="search-input" placeholder="వేదం, హోమం, సూక్తం లేదా అష్టోత్తరం వెతకండి..." oninput="renderMantras()" />
       <div class="pills" id="categoryPills">
@@ -308,7 +279,6 @@
       <div id="mantraList"></div>
     </section>
 
-    <!-- TAB 4: PUJA SAMAGRI (VIVAHAM, UPANAYANAM, SHASHTIPURTI, GRIHAPRAVESHAM) -->
     <section id="tab-pujas" class="tab-page">
       <div class="pills" id="samagriPills">
         <button class="pill active" onclick="setSamagri('nitya', this)">నిత్య పూజ</button>
@@ -316,6 +286,7 @@
         <button class="pill" onclick="setSamagri('upanayanam', this)">ఉపనయనం</button>
         <button class="pill" onclick="setSamagri('shashtipurti', this)">షష్టిపూర్తి</button>
         <button class="pill" onclick="setSamagri('grihapravesham', this)">గృహప్రవేశం</button>
+        <button class="pill" onclick="setSamagri('satyanarayana', this)">సత్యనారాయణ వ్రతం</button>
       </div>
       <div class="card">
         <div class="card-title"><span id="samagriTitle">🪔 నిత్య పూజా సామాగ్రి లిస్ట్</span></div>
@@ -327,27 +298,14 @@
       </div>
     </section>
 
-    <!-- TAB 5: JYOTISHYAM & JATAKA PARISEELANA -->
     <section id="tab-astrology" class="tab-page">
       <div class="card">
         <div class="card-title">🔮 జాతక పరిశీలన & గోచార ఫలితాలు</div>
         <div class="form-grid">
-          <div class="form-group">
-            <label>జన్మ తేదీ</label>
-            <input type="date" id="birthDate" class="form-control" value="1990-01-12" onchange="analyzeJatakam()" />
-          </div>
-          <div class="form-group">
-            <label>జన్మ సమయం</label>
-            <input type="time" id="birthTime" class="form-control" value="06:30" onchange="analyzeJatakam()" />
-          </div>
-          <div class="form-group">
-            <label>జన్మ రాశి</label>
-            <select id="birthRashi" class="form-control" onchange="analyzeJatakam()"></select>
-          </div>
-          <div class="form-group">
-            <label>జన్మ నక్షత్రం</label>
-            <select id="birthNakshatra" class="form-control" onchange="analyzeJatakam()"></select>
-          </div>
+          <div class="form-group"><label>జన్మ తేదీ</label><input type="date" id="birthDate" class="form-control" value="1990-01-12" onchange="analyzeJatakam()" /></div>
+          <div class="form-group"><label>జన్మ సమయం</label><input type="time" id="birthTime" class="form-control" value="06:30" onchange="analyzeJatakam()" /></div>
+          <div class="form-group"><label>జన్మ రాశి</label><select id="birthRashi" class="form-control" onchange="analyzeJatakam()"></select></div>
+          <div class="form-group"><label>జన్మ నక్షత్రం</label><select id="birthNakshatra" class="form-control" onchange="analyzeJatakam()"></select></div>
         </div>
         <div id="jatakaOutput" class="sankalpa-box"></div>
         <div class="btn-row">
@@ -366,7 +324,6 @@
     </section>
   </main>
 
-  <!-- Reader Modal -->
   <div id="readerModal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
@@ -383,18 +340,14 @@
     </div>
   </div>
 
-  <!-- Add Custom Mantra Modal -->
   <div id="addModal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
-        <strong>+ కొత్త మంత్రం / గ్రంథం యాడ్ చేయండి</strong>
+        <strong>+ నా స్వంత మంత్రం యాడ్ చేయండి</strong>
         <button class="btn-icon" onclick="closeAddModal()">✕</button>
       </div>
       <div class="modal-body">
-        <div class="form-group">
-          <label>పేరు</label>
-          <input type="text" id="newMantraTitle" class="form-control" placeholder="ఉదా: శ్రీ లలితా సహస్రనామం" />
-        </div>
+        <div class="form-group"><label>పేరు</label><input type="text" id="newMantraTitle" class="form-control" /></div>
         <div class="form-group">
           <label>వర్గం</label>
           <select id="newMantraCat" class="form-control">
@@ -406,10 +359,7 @@
             <option value="custom">నావి (Custom)</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>పూర్తి పాఠ్యం</label>
-          <textarea id="newMantraText" class="form-control" rows="8"></textarea>
-        </div>
+        <div class="form-group"><label>పూర్తి పాఠ్యం</label><textarea id="newMantraText" class="form-control" rows="8"></textarea></div>
         <button class="btn-primary" onclick="saveCustomMantra()">💾 సేవ్ చేయండి</button>
       </div>
     </div>
@@ -425,35 +375,21 @@
 
   <script>
     let deferredInstallPrompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; });
     async function triggerInstall() {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-      } else {
-        alert("బ్రౌజర్ మెనూ (⋮ లేదా Share) లో 'Add to Home screen / Install app' నొక్కి యాప్‌గా ఇన్‌స్టాల్ చేసుకోండి.");
-      }
+      if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
+      else { alert("బ్రౌజర్ మెనూ (⋮ లేదా Share) లో 'Add to Home screen / Install app' నొక్కి యాప్‌గా ఇన్‌స్టాల్ చేసుకోండి."); }
     }
-
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.update())).catch(() => {});
     }
 
     const i18n = {
-      te: { title: "శ్రీ వైదిక పంచాంగం & పౌరోహిత్యం" },
-      en: { title: "Sri Vaidika Panchangam & Purohitya" },
-      hi: { title: "श्री वैदिक पंचांग एवं पौरोहित्य" },
-      sa: { title: "श्री वैदिक पञ्चाङ्गं पौरोहित्यम्" },
-      ta: { title: "ஸ்ரீ வைதிக பஞ்சாங்கம் & பௌரோஹித்யம்" },
-      kn: { title: "ಶ್ರೀ ವೈದಿಕ ಪಂಚಾಂಗಂ & ಪೌರೋಹಿತ್ಯ" }
+      te: "శ్రీ వైదిక పంచాంగం & పౌరోహిత్యం", en: "Sri Vaidika Panchangam & Purohitya",
+      hi: "श्री वैदिक पंचांग एवं पौरोहित्य", sa: "श्री वैदिक पञ्चाङ्गं पौरोहित्यम्",
+      ta: "ஸ்ரீ வைதிக பஞ்சாங்கம் & பௌரோஹித்யம்", kn: "ಶ್ರೀ ವೈದಿಕ ಪಂಚಾಂಗಂ & ಪೌರೋಹಿತ್ಯ"
     };
-    function changeLanguage(lang) {
-      document.getElementById("ui-app-title").innerText = (i18n[lang] || i18n.te).title;
-    }
+    function changeLanguage(lang) { document.getElementById("ui-app-title").innerText = i18n[lang] || i18n.te; }
 
     const TTD_OVERRIDE_DATA = { "2026-12-27": { special: "TTD Override + ఖగోళం" } };
     const CITY_COORDS = {
@@ -470,13 +406,10 @@
     const VARA_NAMES = ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
     const KARANA_NAMES = ["కింస్తుఘ్న","బవ","బాలవ","కౌలవ","తైతిల","గర","వణిజ","విష్టి (భద్ర)","శకుని","చతుష్పాద","నాగ"];
 
-    const deg2rad = d => d * Math.PI / 180;
-    const rad2deg = r => r * 180 / Math.PI;
-    const norm360 = d => ((d % 360) + 360) % 360;
+    const deg2rad = d => d * Math.PI / 180, rad2deg = r => r * 180 / Math.PI, norm360 = d => ((d % 360) + 360) % 360;
 
     function calcSiderealPanchang(dateObj, tzOffset) {
-      const utcMidnight = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-      const jd = utcMidnight / 86400000 + 2440587.5 - (tzOffset / 24) + 0.25;
+      const jd = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()) / 86400000 + 2440587.5 - (tzOffset / 24) + 0.25;
       const d = jd - 2451545.0;
       const sunMean = norm360(280.460 + 0.9856474 * d);
       const sunAnomaly = deg2rad(norm360(357.528 + 0.9856003 * d));
@@ -485,17 +418,12 @@
       const moonAnomaly = deg2rad(norm360(134.963 + 13.064993 * d));
       const moonTrop = norm360(moonMean + 6.289 * Math.sin(moonAnomaly));
       const ayanamsha = 23.85 + ((jd - 2451545.0) / 365.25) * 0.01397;
-      const sunSid = norm360(sunTrop - ayanamsha);
-      const moonSid = norm360(moonTrop - ayanamsha);
-      const diff = norm360(moonSid - sunSid);
-      const tithiIdx = Math.floor(diff / 12) % 30;
+      const sunSid = norm360(sunTrop - ayanamsha), moonSid = norm360(moonTrop - ayanamsha);
+      const diff = norm360(moonSid - sunSid), tithiIdx = Math.floor(diff / 12) % 30;
       return {
-        sunSid: sunSid.toFixed(1),
-        moonSid: moonSid.toFixed(1),
-        sunRashi: RASHI_NAMES[Math.floor(sunSid / 30) % 12],
-        moonRashi: RASHI_NAMES[Math.floor(moonSid / 30) % 12],
-        tithi: TITHI_NAMES[tithiIdx],
-        paksha: tithiIdx < 15 ? "శుక్ల పక్షం" : "కృష్ణ పక్షం",
+        sunSid: sunSid.toFixed(1), moonSid: moonSid.toFixed(1),
+        sunRashi: RASHI_NAMES[Math.floor(sunSid / 30) % 12], moonRashi: RASHI_NAMES[Math.floor(moonSid / 30) % 12],
+        tithi: TITHI_NAMES[tithiIdx], paksha: tithiIdx < 15 ? "శుక్ల పక్షం" : "కృష్ణ పక్షం",
         nakshatra: NAKSHATRA_NAMES[Math.floor(moonSid / (360 / 27)) % 27],
         yoga: YOGA_NAMES[Math.floor(norm360(sunSid + moonSid) / (360 / 27)) % 27],
         karana: KARANA_NAMES[Math.floor(diff / 6) % 11]
@@ -503,29 +431,24 @@
     }
 
     function calcSunTimes(dateObj, lat, lon, tzOffset) {
-      const dayOfYear = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
-      const lngHour = lon / 15;
+      const dayOfYear = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000), lngHour = lon / 15;
       function calcTime(isSunrise) {
-        const t = dayOfYear + ((isSunrise ? 6 : 18) - lngHour) / 24;
-        const M = (0.9856 * t) - 3.289;
+        const t = dayOfYear + ((isSunrise ? 6 : 18) - lngHour) / 24, M = (0.9856 * t) - 3.289;
         let L = norm360(M + (1.916 * Math.sin(deg2rad(M))) + (0.020 * Math.sin(deg2rad(2 * M))) + 282.634);
         let RA = norm360(rad2deg(Math.atan(0.91764 * Math.tan(deg2rad(L)))));
         RA = (RA + (Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90)) / 15;
-        const sinDec = 0.39782 * Math.sin(deg2rad(L));
-        const cosDec = Math.cos(Math.asin(sinDec));
+        const sinDec = 0.39782 * Math.sin(deg2rad(L)), cosDec = Math.cos(Math.asin(sinDec));
         const cosH = (Math.cos(deg2rad(90.833)) - (sinDec * Math.sin(deg2rad(lat)))) / (cosDec * Math.cos(deg2rad(lat)));
         if (cosH > 1 || cosH < -1) return "06:00 AM";
         const H = (isSunrise ? 360 - rad2deg(Math.acos(cosH)) : rad2deg(Math.acos(cosH))) / 15;
-        const T = H + RA - (0.06571 * t) - 6.622;
-        const localT = (norm360((T - lngHour) * 15) / 15 + tzOffset + 24) % 24;
-        const hrs = Math.floor(localT);
-        const mins = Math.round((localT - hrs) * 60);
+        const localT = (norm360((H + RA - (0.06571 * t) - 6.622 - lngHour) * 15) / 15 + tzOffset + 24) % 24;
+        const hrs = Math.floor(localT), mins = Math.round((localT - hrs) * 60);
         return `${String((hrs % 12) || 12).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")} ${hrs >= 12 ? "PM" : "AM"}`;
       }
       return { sunrise: calcTime(true), sunset: calcTime(false) };
     }
 
-    let LIVE_LOCATION = null;
+    let LIVE_LOCATION = null, CURRENT_ASTRO = null;
     function usePresetCity() { LIVE_LOCATION = null; document.getElementById("liveLocationText").innerText = ""; updatePanchangam(); }
     async function detectCurrentLocation() {
       const statusEl = document.getElementById("liveLocationText");
@@ -548,58 +471,40 @@
       }, () => { statusEl.innerText = "లొకేషన్ అనుమతి నిరాకరించబడింది"; }, { enableHighAccuracy: true, timeout: 10000 });
     }
 
-    let CURRENT_ASTRO = null;
     function updatePanchangam() {
       const val = document.getElementById("datePicker").value;
       const cityInfo = LIVE_LOCATION || CITY_COORDS[document.getElementById("citySelect").value] || { lat: 13.6288, lon: 79.4192, tz: 5.5 };
-      const d = new Date(val + "T00:00:00");
-      const vara = VARA_NAMES[d.getDay()];
-      const astro = calcSiderealPanchang(d, cityInfo.tz);
+      const d = new Date(val + "T00:00:00"), vara = VARA_NAMES[d.getDay()], astro = calcSiderealPanchang(d, cityInfo.tz);
       CURRENT_ASTRO = astro;
       const sunTimes = calcSunTimes(d, cityInfo.lat, cityInfo.lon, cityInfo.tz);
       const rahu = ["04:30 - 06:00 PM","07:30 - 09:00 AM","03:00 - 04:30 PM","12:00 - 01:30 PM","01:30 - 03:00 PM","10:30 - 12:00 PM","09:00 - 10:30 AM"];
       const yama = ["12:00 - 01:30 PM","10:30 - 12:00 PM","09:00 - 10:30 AM","07:30 - 09:00 AM","06:00 - 07:30 AM","03:00 - 04:30 PM","01:30 - 03:00 PM"];
       const gulika = ["03:00 - 04:30 PM","01:30 - 03:00 PM","12:00 - 01:30 PM","10:30 - 12:00 PM","09:00 - 10:30 AM","07:30 - 09:00 AM","06:00 - 07:30 AM"];
-
-      document.getElementById("val-tithi").innerText = astro.tithi;
-      document.getElementById("val-vara").innerText = vara;
-      document.getElementById("val-nakshatra").innerText = astro.nakshatra;
-      document.getElementById("val-yoga").innerText = astro.yoga;
-      document.getElementById("val-karana").innerText = astro.karana;
-      document.getElementById("val-paksha").innerText = astro.paksha;
+      ["tithi","vara","nakshatra","yoga","karana","paksha"].forEach(k => document.getElementById("val-" + k).innerText = astro[k]);
       document.getElementById("val-sunrise").innerText = sunTimes.sunrise;
       document.getElementById("val-sunset").innerText = sunTimes.sunset;
       document.getElementById("val-rahu").innerText = rahu[d.getDay()];
       document.getElementById("val-yama").innerText = yama[d.getDay()];
       document.getElementById("val-gulika").innerText = gulika[d.getDay()];
-
-      const tag = TTD_OVERRIDE_DATA[val]?.special || "ఖగోళ లెక్కలు (లాహిరి)";
-      document.getElementById("ui-day-special").innerText = `${astro.tithi} • ${astro.nakshatra} • ${vara} (${tag})`;
-
+      document.getElementById("ui-day-special").innerText = `${astro.tithi} • ${astro.nakshatra} • ${vara} (${TTD_OVERRIDE_DATA[val]?.special || "ఖగోళ లెక్కలు (లాహిరి)"})`;
       document.getElementById("astroBody").innerHTML = `
         <tr><td>సూర్యుడు (రవి)</td><td>${astro.sunRashi}</td><td>మార్గి (${astro.sunSid}°)</td></tr>
         <tr><td>చంద్రుడు</td><td>${astro.moonRashi}</td><td>మార్గి (${astro.moonSid}°)</td></tr>
         <tr><td>గురువు</td><td>కర్కాటకం</td><td class="retro">వక్రం (R)</td></tr>
         <tr><td>శని</td><td>మీనం</td><td>మార్గి</td></tr>
         <tr><td>రాహువు</td><td>కుంభం</td><td class="retro">వక్రం (R)</td></tr>
-        <tr><td>కేతువు</td><td>సింహం</td><td class="retro">వక్రం (R)</td></tr>
-      `;
-      buildSankalpa();
-      analyzeJatakam();
+        <tr><td>కేతువు</td><td>సింహం</td><td class="retro">వక్రం (R)</td></tr>`;
+      buildSankalpa(); analyzeJatakam();
     }
 
     function buildSankalpa() {
-      const d = document.getElementById("datePicker").value;
       const loc = LIVE_LOCATION ? LIVE_LOCATION.label : document.getElementById("citySelect").value;
       const gotra = document.getElementById("sankalpaGotra").value.trim() || "___ గోత్రస్య";
       const name = document.getElementById("sankalpaName").value.trim() || "___ శర్మణః";
       const karma = document.getElementById("sankalpaKarma").value;
-      const tithi = document.getElementById("val-tithi").innerText;
-      const vara = document.getElementById("val-vara").innerText;
-      const nak = document.getElementById("val-nakshatra").innerText;
       document.getElementById("sankalpaOutput").innerText =
 `మమ ఉపాత్త సమస్త దురితక్షయ ద్వారా శ్రీ పరమేశ్వర ప్రీత్యర్థం,
-శ్రీ పరాభవ నామ సంవత్సరే, మార్గశిర మాసే, ${tithi}, ${vara}, ${nak} నక్షత్రే,
+శ్రీ పరాభవ నామ సంవత్సరే, ${document.getElementById("val-tithi").innerText}, ${document.getElementById("val-vara").innerText}, ${document.getElementById("val-nakshatra").innerText} నక్షత్రే,
 ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష్యే.`;
     }
 
@@ -608,7 +513,8 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
       vivaham: { title: "💍 వివాహ పూజా సామాగ్రి లిస్ట్", items: ["మంగళసూత్రం, మెట్టెలు, కొత్త వస్త్రాలు","జీలకర్ర, బెల్లం, తలంబ్రాలు","మధుపర్కం (తేనె, నెయ్యి, పెరుగు)","హోమ సమిధలు, ఆవు నెయ్యి, దర్భలు","కంకణాలు, పసుపు కొమ్ములు, నవధాన్యాలు","వరపూజ/కన్యాదాన కలశం, అరటి స్తంభాలు, మామిడి తోరణాలు"] },
       upanayanam: { title: "🧵 ఉపనయన సామాగ్రి లిస్ట్", items: ["యజ్ఞోపవీతాలు (బ్రహ్మసూత్రాలు), కౌపీనం, దండం","పలాశ సమిధలు, ఆవు నెయ్యి, హోమ కుండం","మొలతాడు, కుంకుమ భరిణ, అక్షతలు","నవధాన్యాలు, మట్టి/ఇత్తడి కలశాలు","భైక్షాటన పాత్ర, వస్త్రములు, దక్షిణ తాంబూలాలు"] },
       shashtipurti: { title: "🌸 షష్టిపూర్తి శాంతి సామాగ్రి లిస్ట్", items: ["నూతన వస్త్రాలు (దంపతులకు), పుష్పమాలలు","కలశ స్థాపనకు 9/11/33 కలశాలు, నవధాన్యాలు","ఆయుష్య హోమ సమిధలు, నెయ్యి, తిలలు, దర్భలు","ఉగ్రాణీ/మృత్యుంజయ పూజా ద్రవ్యాలు","బ్రాహ్మణ సంభావన, వస్త్రదానం, అన్నదాన సామాగ్రి"] },
-      grihapravesham: { title: "🏠 గృహప్రవేశ వాస్తు సామాగ్రి లిస్ట్", items: ["వాస్తు పురుష మండల సామాగ్రి, పసుపు గణపతి","గోవు & దూడ (కుదిరినచో), పాలు పొంగించడానికి పాత్ర","బియ్యం, బెల్లం, నెయ్యి, కొత్త కుండ","గణపతి/నవగ్రహ/వాస్తు హోమ సమిధలు","గుమ్మడికాయ, నిమ్మకాయలు, మామిడి తోరణాలు"] }
+      grihapravesham: { title: "🏠 గృహప్రవేశ వాస్తు సామాగ్రి లిస్ట్", items: ["వాస్తు పురుష మండల సామాగ్రి, పసుపు గణపతి","గోవు & దూడ (కుదిరినచో), పాలు పొంగించడానికి పాత్ర","బియ్యం, బెల్లం, నెయ్యి, కొత్త కుండ","గణపతి/నవగ్రహ/వాస్తు హోమ సమిధలు","గుమ్మడికాయ, నిమ్మకాయలు, మామిడి తోరణాలు"] },
+      satyanarayana: { title: "🙏 సత్యనారాయణ వ్రత సామాగ్రి లిస్ట్", items: ["స్వామివారి చిత్రపటం/విగ్రహం, పీఠం, కొత్త వస్త్రం","గోధుమ రవ్వ/బియ్యం, బెల్లం, నెయ్యి, అరటిపండ్లు (ప్రసాదం)","పసుపు, కుంకుమ, గంధం, అక్షతలు, పుష్పాలు","కలశం, కొబ్బరికాయ, తమలపాకులు, వక్కలు, దక్షిణ","దీపం, వత్తులు, కర్పూరం, అగరుబత్తీలు"] }
     };
     let currentSamagriKey = "nitya";
     function setSamagri(key, btn) {
@@ -622,8 +528,7 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
     function copySamagri() { copyText(SAMAGRI_DATA[currentSamagriKey].items.map((x,i)=>`${i+1}. ${x}`).join("\n")); }
     function shareSamagriWhatsApp() {
       const s = SAMAGRI_DATA[currentSamagriKey];
-      const msg = `*${s.title}*\n` + s.items.map((x,i)=>`• ${x}`).join("\n");
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      window.open("https://wa.me/?text=" + encodeURIComponent(`*${s.title}*\n` + s.items.map(x=>`• ${x}`).join("\n")), "_blank");
     }
 
     const builtInMantras = [
@@ -631,16 +536,19 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
       { id:"yajur-veda", cat:"vedas", title:"యజుర్వేద మంత్రం (ఇషే త్వా ఊర్జే త్వా)", text:"ఓం ఇషే త్వా ఊర్జే త్వా వాయవః స్థోపాయవః స్థ దేవో వః సవితా ప్రార్పయతు ||\nఓం శాంతిః శాంతిః శాంతిః ||" },
       { id:"sama-veda", cat:"vedas", title:"సామవేద మంత్రం (అగ్న ఆ యాహి వీతయే)", text:"ఓం అగ్న ఆ యాహి వీతయే గృణానో హవ్యదాతయే | ని హోతా సత్సి బర్హిషి ||\nఓం శాంతిః శాంతిః శాంతిః ||" },
       { id:"atharva-veda", cat:"vedas", title:"అథర్వణ వేద మంత్రం (శం నో దేవీరభిష్టయే)", text:"ఓం శం నో దేవీరభిష్టయ ఆపో భవంతు పీతయే | శం యోరభి స్రవంతు నః ||\nఓం శాంతిః శాంతిః శాంతిః ||" },
-      { id:"homa-agnimukham", cat:"homa", title:"హోమ మంత్రాలు - అగ్నిముఖం & పూర్ణాహుతి", text:"ఓం అగ్నయే స్వాహా | ఇదం అగ్నయే న మమ ||\nఓం సోమాయ స్వాహా | ఇదం సోమాయ న మమ ||\nఓం ప్రజాపతయే స్వాహా | ఇదం ప్రజాపతయే న మమ ||\n[పూర్ణాహుతి]\nఓం పూర్ణమదః పూర్ణమిదం పూర్ణాత్ పూర్ణముదచ్యతే | స్వాహా ||" },
-      { id:"purusha-suktam", cat:"suktam", title:"పురుష సూక్తం (పూర్తి ప్రధాన పాఠ్యం)", text:"ఓం సహస్రశీర్షా పురుషః | సహస్రాక్షః సహస్రపాత్ | స భూమిం విశ్వతో వృత్వా | అత్యతిష్ఠద్దశాంగులమ్ || 1 ||\nవేదాహమేతం పురుషం మహాంతమ్ | ఆదిత్యవర్ణం తమసస్తు పారే ||\n[ఉత్తర నారాయణం]\nఅద్భ్యః సంభూతః పృథివ్యై రసాచ్చ | విశ్వకర్మణః సమవర్తతాధి ||\nఓం శాంతిః శాంతిః శాంతిః ||" },
-      { id:"sri-suktam", cat:"suktam", title:"శ్రీ సూక్తం (పూర్తి ఋక్కులు + ఫలశ్రుతి)", text:"ఓం హిరణ్యవర్ణాం హరిణీం సువర్ణరజతస్రజామ్ | చంద్రాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ ||\nగంధద్వారాం దురాధర్షాం నిత్యపుష్టాం కరీషిణీమ్ ||\nఓం మహాదేవ్యై చ విద్మహే విష్ణుపత్న్యై చ ధీమహి | తన్నో లక్ష్మీః ప్రచోదయాత్ ||" },
+      { id:"homa-agnimukham", cat:"homa", title:"హోమ మంత్రాలు - అగ్నిముఖం, సమిదాధానం & పూర్ణాహుతి", text:"ఓం అగ్నయే స్వాహా | ఇదం అగ్నయే న మమ ||\nఓం సోమాయ స్వాహా | ఇదం సోమాయ న మమ ||\nఓం ప్రజాపతయే స్వాహా | ఇదం ప్రజాపతయే న మమ ||\n[నవగ్రహ / మృత్యుంజయ హోమ ఆహుతి]\nఓం త్ర్యంబకం యజామహే సుగంధిం పుష్టివర్ధనమ్ | స్వాహా ||\n[పూర్ణాహుతి]\nఓం పూర్ణమదః పూర్ణమిదం పూర్ణాత్ పూర్ణముదచ్యతే | స్వాహా ||" },
+      { id:"purusha-suktam", cat:"suktam", title:"పురుష సూక్తం & ఉత్తర నారాయణం", text:"ఓం సహస్రశీర్షా పురుషః | సహస్రాక్షః సహస్రపాత్ | స భూమిం విశ్వతో వృత్వా | అత్యతిష్ఠద్దశాంగులమ్ ||\nవేదాహమేతం పురుషం మహాంతమ్ | ఆదిత్యవర్ణం తమసస్తు పారే ||\n[ఉత్తర నారాయణం]\nఅద్భ్యః సంభూతః పృథివ్యై రసాచ్చ | విశ్వకర్మణః సమవర్తతాధి ||\nఓం శాంతిః శాంతిః శాంతిః ||" },
+      { id:"sri-suktam", cat:"suktam", title:"శ్రీ సూక్తం & ఫలశ్రుతి", text:"ఓం హిరణ్యవర్ణాం హరిణీం సువర్ణరజతస్రజామ్ | చంద్రాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ ||\nగంధద్వారాం దురాధర్షాం నిత్యపుష్టాం కరీషిణీమ్ ||\nఓం మహాదేవ్యై చ విద్మహే విష్ణుపత్న్యై చ ధీమహి | తన్నో లక్ష్మీః ప్రచోదయాత్ ||" },
       { id:"narayana-suktam", cat:"suktam", title:"నారాయణ సూక్తం", text:"ఓం సహస్రశీర్షం దేవం విశ్వాక్షం విశ్వశంభువమ్ | విశ్వం నారాయణం దేవమక్షరం పరమం పదమ్ ||\nతస్య మధ్యే వహ్నిశిఖా అణీయోర్ధ్వా వ్యవస్థితాః ||" },
-      { id:"ganesha-ashtottaram", cat:"ashtottaram", title:"శ్రీ గణేశ అష్టోత్తర శతనామావళి", text:"1. ఓం గజాననాయ నమః\n2. ఓం గణాధ్యక్షాయ నమః\n3. ఓం విఘ్నరాజాయ నమః\n4. ఓం వినాయకాయ నమః\n... (108 నామాల వరకు పఠించాలి)" },
-      { id:"rudra-namakam", cat:"rudram", title:"శ్రీ రుద్రం - నమకం (ప్రధాన అనువాకాలు)", text:"ఓం నమో భగవతే రుద్రాయ ||\nనమస్తే రుద్ర మన్యవ ఉతోత ఇషవే నమః | నమస్తే అస్తు ధన్వనే బాహుభ్యాముత తే నమః ||\nఓం శాంతిః శాంతిః శాంతిః ||" }
+      { id:"durga-suktam", cat:"suktam", title:"దుర్గా సూక్తం", text:"ఓం జాతవేదసే సునవామ సోమమరాతీయతో నిదహాతి వేదః |\nతామగ్నివర్ణాం తపసా జ్వలంతీం వైరోచనీం కర్మఫలేషు జుష్టామ్ ||" },
+      { id:"ayushya-bhumi-medha", cat:"suktam", title:"ఆయుష్య, భూ, నీళా & మేధా సూక్త ప్రార్థనలు", text:"[ఆయుష్య] ఓం యో బ్రహ్మా బ్రహ్మణ ఉజ్జహార ప్రాణైః శిరః కృత్తివాసాః పినాకీ ||\n[భూ] భూమిర్భూమ్నా ద్యౌర్వరీణా ||\n[నీళా] నీళా సుభగా భవతు ||\n[మేధా] మేధాం మే వరుణో దదాతు ||" },
+      { id:"rudra-namakam", cat:"rudram", title:"శ్రీ రుద్రం - నమకం & చమకం ప్రధానాంశాలు", text:"ఓం నమో భగవతే రుద్రాయ ||\nనమస్తే రుద్ర మన్యవ ఉతోత ఇషవే నమః | నమస్తే అస్తు ధన్వనే బాహుభ్యాముత తే నమః ||\n[చమకం]\nఅగ్నావిష్ణూ సజోషసేమా వర్ధంతు వాం గిరః ||\nఓం శాంతిః శాంతిః శాంతిః ||" },
+      { id:"ganesha-ashtottaram", cat:"ashtottaram", title:"శ్రీ గణేశ అష్టోత్తర శతనామావళి", text:"1. ఓం గజాననాయ నమః\n2. ఓం గణాధ్యక్షాయ నమః\n3. ఓం విఘ్నరాజాయ నమః\n4. ఓం వినాయకాయ నమః\n5. ఓం ద్వైమాతురాయ నమః\n6. ఓం ద్విముఖాయ నమః\n7. ఓం ప్రముఖాయ నమః\n8. ఓం సుముఖాయ నమః\n... (పూర్తి 108 నామావళి పఠనం)" },
+      { id:"shiva-ashtottaram", cat:"ashtottaram", title:"శ్రీ శివ అష్టోత్తర శతనామావళి", text:"1. ఓం శివాయ నమః\n2. ఓం మహేశ్వరాయ నమః\n3. ఓం శంభవే నమః\n4. ఓం పినాకినే నమః\n5. ఓం శశిశేఖరాయ నమః\n... (పూర్తి 108 నామావళి పఠనం)" },
+      { id:"lakshmi-ashtottaram", cat:"ashtottaram", title:"శ్రీ మహాలక్ష్మీ అష్టోత్తర శతనామావళి", text:"1. ఓం ప్రకృత్యై నమః\n2. ఓం వికృత్యై నమః\n3. ఓం విద్యాయై నమః\n4. ఓం సర్వభూతహితప్రదాయై నమః\n... (పూర్తి 108 నామావళి పఠనం)" }
     ];
 
-    let currentCat = "all";
-    let customMantras = JSON.parse(localStorage.getItem("customMantras_vaidika") || "[]");
+    let currentCat = "all", customMantras = JSON.parse(localStorage.getItem("customMantras_vaidika") || "[]");
     let currentOpenId = null, currentFontSize = 16, calYear = 2026, calMonth = 11;
 
     function switchTab(tabName, btn) {
@@ -651,54 +559,25 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
       if (tabName === "calendar") renderCalendar();
       if (tabName === "mantras") renderMantras();
     }
-
-    function shiftDate(days) {
-      const dp = document.getElementById("datePicker");
-      const d = new Date(dp.value + "T00:00:00");
-      d.setDate(d.getDate() + days);
-      dp.value = d.toISOString().split("T")[0];
-      updatePanchangam();
-    }
-
+    function shiftDate(days) { const dp = document.getElementById("datePicker"), d = new Date(dp.value + "T00:00:00"); d.setDate(d.getDate() + days); dp.value = d.toISOString().split("T")[0]; updatePanchangam(); }
     function renderCalendar() {
-      const monthNames = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
-      document.getElementById("calMonthTitle").innerText = `${monthNames[calMonth]} ${calYear}`;
+      const mNames = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
+      document.getElementById("calMonthTitle").innerText = `${mNames[calMonth]} ${calYear}`;
       document.getElementById("calWeekdays").innerHTML = ["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"].map(w => `<div class="cal-weekday">${w}</div>`).join("");
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const selected = document.getElementById("datePicker").value;
-      let html = "";
-      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ds = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-        html += `<div class="cal-day ${ds === selected ? "selected" : ""}" onclick="selectCalDate('${ds}')">${d}<span class="dot"></span></div>`;
-      }
+      const firstDay = new Date(calYear, calMonth, 1).getDay(), daysInMonth = new Date(calYear, calMonth + 1, 0).getDate(), selected = document.getElementById("datePicker").value;
+      let html = ""; for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) { const ds = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`; html += `<div class="cal-day ${ds === selected ? "selected" : ""}" onclick="selectCalDate('${ds}')">${d}<span class="dot"></span></div>`; }
       document.getElementById("calDays").innerHTML = html;
     }
     function changeMonth(delta) { calMonth += delta; if (calMonth < 0) { calMonth = 11; calYear--; } if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); }
     function selectCalDate(ds) { document.getElementById("datePicker").value = ds; updatePanchangam(); switchTab("panchangam", document.querySelectorAll(".nav-btn")[0]); }
-
     function setCategory(cat, btn) { currentCat = cat; document.querySelectorAll("#categoryPills .pill").forEach(p => p.classList.remove("active")); btn.classList.add("active"); renderMantras(); }
     function renderMantras() {
       const q = document.getElementById("mantraSearch").value.toLowerCase();
       const filtered = [...builtInMantras, ...customMantras].filter(m => (currentCat === "all" || m.cat === currentCat) && (m.title.toLowerCase().includes(q) || m.text.toLowerCase().includes(q)));
-      document.getElementById("mantraList").innerHTML = filtered.length ? filtered.map(m => `
-        <div class="mantra-card" onclick="openReader('${m.id}')">
-          <span class="mantra-cat">${m.cat.toUpperCase()}</span>
-          <div class="mantra-title">${m.title}</div>
-          <div class="mantra-preview">${m.text}</div>
-        </div>
-      `).join("") : `<div class="card" style="text-align:center;">ఏ మంత్రాలు దొరకలేదు.</div>`;
+      document.getElementById("mantraList").innerHTML = filtered.length ? filtered.map(m => `<div class="mantra-card" onclick="openReader('${m.id}')"><span class="mantra-cat">${m.cat.toUpperCase()}</span><div class="mantra-title">${m.title}</div><div class="mantra-preview">${m.text}</div></div>`).join("") : `<div class="card" style="text-align:center;">ఏ మంత్రాలు దొరకలేదు.</div>`;
     }
-    function openReader(id) {
-      const m = [...builtInMantras, ...customMantras].find(x => x.id === id);
-      if (!m) return;
-      currentOpenId = id;
-      document.getElementById("readerTitle").innerText = m.title;
-      document.getElementById("readerBody").innerText = m.text;
-      document.getElementById("deleteCustomBtn").style.display = id.startsWith("custom-") ? "inline-flex" : "none";
-      document.getElementById("readerModal").classList.add("open");
-    }
+    function openReader(id) { const m = [...builtInMantras, ...customMantras].find(x => x.id === id); if (!m) return; currentOpenId = id; document.getElementById("readerTitle").innerText = m.title; document.getElementById("readerBody").innerText = m.text; document.getElementById("deleteCustomBtn").style.display = id.startsWith("custom-") ? "inline-flex" : "none"; document.getElementById("readerModal").classList.add("open"); }
     function closeReader() { document.getElementById("readerModal").classList.remove("open"); }
     function adjustFont(d) { currentFontSize = Math.min(28, Math.max(12, currentFontSize + d)); document.getElementById("readerBody").style.fontSize = currentFontSize + "px"; }
     function openAddModal() { document.getElementById("addModal").classList.add("open"); }
@@ -708,39 +587,22 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
       if (!title || !text) { alert("పేరు మరియు పాఠ్యం ఎంటర్ చేయండి."); return; }
       customMantras.unshift({ id: "custom-" + Date.now(), cat, title, text });
       localStorage.setItem("customMantras_vaidika", JSON.stringify(customMantras));
-      document.getElementById("newMantraTitle").value = ""; document.getElementById("newMantraText").value = "";
-      closeAddModal(); renderMantras();
+      document.getElementById("newMantraTitle").value = ""; document.getElementById("newMantraText").value = ""; closeAddModal(); renderMantras();
     }
-    function deleteCurrentCustom() {
-      customMantras = customMantras.filter(x => x.id !== currentOpenId);
-      localStorage.setItem("customMantras_vaidika", JSON.stringify(customMantras));
-      closeReader(); renderMantras();
-    }
+    function deleteCurrentCustom() { customMantras = customMantras.filter(x => x.id !== currentOpenId); localStorage.setItem("customMantras_vaidika", JSON.stringify(customMantras)); closeReader(); renderMantras(); }
 
     function initJatakaSelects() {
-      const rSel = document.getElementById("birthRashi"), nSel = document.getElementById("birthNakshatra");
-      rSel.innerHTML = RASHI_NAMES.map((r,i)=>`<option value="${i}">${r}</option>`).join("");
-      nSel.innerHTML = NAKSHATRA_NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join("");
-      rSel.value = "9"; nSel.value = "21";
+      document.getElementById("birthRashi").innerHTML = RASHI_NAMES.map((r,i)=>`<option value="${i}">${r}</option>`).join("");
+      document.getElementById("birthNakshatra").innerHTML = NAKSHATRA_NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join("");
+      document.getElementById("birthRashi").value = "9"; document.getElementById("birthNakshatra").value = "21";
     }
     function analyzeJatakam() {
       if (!CURRENT_ASTRO) return;
-      const rIdx = Number(document.getElementById("birthRashi").value || 0);
-      const nIdx = Number(document.getElementById("birthNakshatra").value || 0);
-      const moonIdx = RASHI_NAMES.indexOf(CURRENT_ASTRO.moonRashi);
-      const diffRashi = ((moonIdx - rIdx + 12) % 12) + 1;
-      const isChandraAshtama = diffRashi === 8;
-      const currNakIdx = NAKSHATRA_NAMES.indexOf(CURRENT_ASTRO.nakshatra);
-      const tara = ((currNakIdx - nIdx + 27) % 9) + 1;
-      const bDate = document.getElementById("birthDate").value;
-      const bTime = document.getElementById("birthTime").value;
-      const phala = isChandraAshtama
-        ? "చంద్రాష్టమం ఉన్నందున కొత్త నిర్ణయాలు, ప్రయాణాలు వాయిదా వేసి శివ/గణపతి ఆరాధన చేయాలి."
-        : "గోచార చంద్రబలం అనుకూలంగా ఉంది; శుభకార్యాలు, జపతపాలకు మంచి సమయం.";
-      document.getElementById("jatakaOutput").innerText =
-`జన్మ వివరాలు: ${bDate} (${bTime}) • రాశి: ${RASHI_NAMES[rIdx]} • నక్షత్రం: ${NAKSHATRA_NAMES[nIdx]}
-గోచార చంద్ర స్థానం: ${diffRashi}వ స్థానంలో (${CURRENT_ASTRO.moonRashi}) • తారాబలం: ${tara}వ తార
-పరిశీలన: ${phala}`;
+      const rIdx = Number(document.getElementById("birthRashi").value || 0), nIdx = Number(document.getElementById("birthNakshatra").value || 0);
+      const moonIdx = RASHI_NAMES.indexOf(CURRENT_ASTRO.moonRashi), diffRashi = ((moonIdx - rIdx + 12) % 12) + 1;
+      const tara = ((NAKSHATRA_NAMES.indexOf(CURRENT_ASTRO.nakshatra) - nIdx + 27) % 9) + 1;
+      const phala = diffRashi === 8 ? "చంద్రాష్టమం ఉన్నందున కొత్త నిర్ణయాలు, ప్రయాణాలు వాయిదా వేసి శివ/గణపతి ఆరాధన చేయాలి." : "గోచార చంద్రబలం అనుకూలంగా ఉంది; శుభకార్యాలు, జపతపాలకు మంచి సమయం.";
+      document.getElementById("jatakaOutput").innerText = `జన్మ వివరాలు: ${document.getElementById("birthDate").value} (${document.getElementById("birthTime").value}) • రాశి: ${RASHI_NAMES[rIdx]} • నక్షత్రం: ${NAKSHATRA_NAMES[nIdx]}\nగోచార చంద్ర స్థానం: ${diffRashi}వ స్థానంలో (${CURRENT_ASTRO.moonRashi}) • తారాబలం: ${tara}వ తార\nపరిశీలన: ${phala}`;
     }
 
     function copyText(txt) { navigator.clipboard.writeText(txt); alert("కాపీ చేయబడింది!"); }
@@ -749,14 +611,9 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
       const msg = `🕉️ *శ్రీ వైదిక పంచాంగం*\n📅 ${document.getElementById("datePicker").value}\n📍 ${loc}\n• తిథి: ${document.getElementById("val-tithi").innerText}\n• నక్షత్రం: ${document.getElementById("val-nakshatra").innerText}\n• రాహుకాలం: ${document.getElementById("val-rahu").innerText}\n\n${document.getElementById("sankalpaOutput").innerText}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
     }
-    function shareJatakaWhatsApp() {
-      window.open("https://wa.me/?text=" + encodeURIComponent("🔮 *జాతక పరిశీలన*\n" + document.getElementById("jatakaOutput").innerText), "_blank");
-    }
+    function shareJatakaWhatsApp() { window.open("https://wa.me/?text=" + encodeURIComponent("🔮 *జాతక పరిశీలన*\n" + document.getElementById("jatakaOutput").innerText), "_blank"); }
 
-    initJatakaSelects();
-    setSamagri("nitya", document.querySelector("#samagriPills .pill"));
-    updatePanchangam();
-    renderMantras();
+    initJatakaSelects(); setSamagri("nitya", document.querySelector("#samagriPills .pill")); updatePanchangam(); renderMantras();
   </script>
 </body>
 </html>
