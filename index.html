@@ -585,6 +585,13 @@
   </nav>
 
   <script>
+    // పాత Service Worker cache ఉంటే క్లియర్ చేసి కొత్త వెర్షన్ లోడ్ అవ్వడానికి
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.update());
+      }).catch(() => {});
+    }
+
     const i18n = {
       te: { title: "శ్రీ వైదిక పంచాంగం", p: "పంచాంగం", c: "క్యాలెండర్", m: "మంత్రాలు", pu: "పూజలు", a: "జ్యోతిష్యం", share: "WhatsApp లో పూర్తి వివరాలు షేర్ చేయండి", add: "కొత్త మంత్రం యాడ్ చేయండి" },
       en: { title: "Sri Vaidika Panchangam", p: "Panchang", c: "Calendar", m: "Mantras", pu: "Pujas", a: "Astrology", share: "Share Full Details on WhatsApp", add: "Add Custom Mantra" },
@@ -594,7 +601,6 @@
       kn: { title: "ಶ್ರೀ ವೈದಿಕ ಪಂಚಾಂಗಂ", p: "ಪಂಚಾಂಗ", c: "ಕ್ಯಾಲೆಂಡರ್", m: "ಮಂತ್ರಗಳು", pu: "ಪೂಜೆಗಳು", a: "ಜ್ಯೋತಿಷ್ಯ", share: "WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ", add: "ಹೊಸ ಮಂತ್ರ ಸೇರಿಸಿ" }
     };
 
-    // తిరుమల / TTD ఓవర్‌రైడ్ పట్టిక (ఇక్కడ ఉన్న తేదీలకు ఖచ్చితమైన విశేషం/పక్షం ప్రాధాన్యం పొందుతాయి)
     const TTD_OVERRIDE_DATA = {
       "2026-12-27": {
         samvatsara: "శ్రీ పరాభవ నామ సంవత్సరం",
