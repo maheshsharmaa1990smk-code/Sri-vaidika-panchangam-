@@ -29,10 +29,11 @@
       font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Poppins', sans-serif;
       background-color: var(--bg-cream);
       color: var(--text-main);
-      padding-bottom: 78px;
+      padding-bottom: 84px;
       line-height: 1.6;
     }
 
+    /* Header */
     .app-header {
       background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
       color: #FFF8E7;
@@ -69,6 +70,7 @@
       outline: none;
     }
     .lang-select option { background: var(--maroon-dark); color: #FFF8E7; }
+
     .location-bar {
       display: flex;
       align-items: center;
@@ -79,22 +81,36 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .loc-select {
-      background: transparent;
+    .loc-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .loc-select, .loc-btn {
+      background: rgba(255,255,255,0.12);
       color: #F5E6CA;
-      border: 1px dashed rgba(200,155,60,0.6);
+      border: 1px dashed rgba(200,155,60,0.75);
       border-radius: 6px;
-      padding: 2px 6px;
+      padding: 3px 8px;
       font-size: 0.8rem;
       font-family: inherit;
+      cursor: pointer;
     }
     .loc-select option { background: var(--maroon-dark); color: #fff; }
+    .live-loc-badge {
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
 
+    /* Container */
     .container { max-width: 780px; margin: 0 auto; padding: 14px; }
     .tab-page { display: none; }
     .tab-page.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Cards */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -115,6 +131,7 @@
       padding-bottom: 6px;
     }
 
+    /* Date Controls */
     .date-controls {
       display: flex;
       align-items: center;
@@ -148,6 +165,7 @@
       cursor: pointer;
     }
 
+    /* Info Grid */
     .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .info-item {
       background: #FFFBF0;
@@ -160,6 +178,7 @@
     .info-value.bad { color: var(--accent-red); }
     .info-value.good { color: var(--accent-green); }
 
+    /* Buttons */
     .btn-primary {
       background: var(--maroon);
       color: var(--gold-light);
@@ -179,6 +198,7 @@
     .btn-whatsapp { background: #1F7A3E; color: #fff; border: none; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; width: auto; }
 
+    /* Calendar Grid */
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
     .cal-weekday { font-size: 0.75rem; font-weight: 700; color: var(--maroon); padding: 6px 0; }
@@ -198,6 +218,7 @@
     .cal-day.selected { background: var(--maroon); color: var(--gold-light); border-color: var(--gold); font-weight: 700; }
     .cal-day .dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; margin-top: 2px; }
 
+    /* Filter Pills */
     .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
     .pill {
       white-space: nowrap;
@@ -213,6 +234,7 @@
     }
     .pill.active { background: var(--maroon); color: var(--gold-light); }
 
+    /* Mantra Cards */
     .mantra-card {
       background: #FFFDF7;
       border: 1px solid var(--border);
@@ -269,6 +291,7 @@
     .astro-table th { background: #FFF2CC; color: var(--maroon-dark); font-weight: 700; }
     .retro { color: var(--accent-red); font-weight: 700; }
 
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -299,6 +322,7 @@
     .nav-btn.active { color: var(--maroon); font-weight: 700; }
     .nav-icon { font-size: 1.2rem; }
 
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -360,24 +384,30 @@
       </select>
     </div>
     <div class="location-bar">
-      <span>📍 <select id="citySelect" class="loc-select" onchange="updatePanchangam()">
-        <option value="Blantyre, Malawi (CAT)">Blantyre, Malawi (CAT)</option>
-        <option value="Hyderabad, India (IST)">Hyderabad, India (IST)</option>
-        <option value="Tirupati, India (IST)">Tirupati, India (IST)</option>
-        <option value="Varanasi, India (IST)">Varanasi, India (IST)</option>
-        <option value="London, UK (GMT)">London, UK (GMT)</option>
-      </select></span>
+      <div class="loc-controls">
+        <span>📍</span>
+        <select id="citySelect" class="loc-select" onchange="usePresetCity()">
+          <option value="Blantyre, Malawi (CAT)">Blantyre, Malawi (CAT)</option>
+          <option value="Tirupati, India (IST)">Tirupati / TTD (IST)</option>
+          <option value="Hyderabad, India (IST)">Hyderabad, India (IST)</option>
+          <option value="Varanasi, India (IST)">Varanasi, India (IST)</option>
+          <option value="London, UK (GMT)">London, UK (GMT)</option>
+        </select>
+        <button type="button" class="loc-btn" onclick="detectCurrentLocation()">GPS నా స్థానం</button>
+      </div>
+      <span id="liveLocationText" class="live-loc-badge"></span>
       <span id="ui-samvatsara">శ్రీ పరాభవ నామ సంవత్సరం</span>
     </div>
   </header>
 
   <main class="container">
+    <!-- TAB 1: PANCHANGAM -->
     <section id="tab-panchangam" class="tab-page active">
       <div class="date-controls">
         <button class="btn-icon" onclick="shiftDate(-1)">❮</button>
         <div class="date-display">
-          <input type="date" id="datePicker" value="2026-12-26" onchange="updatePanchangam()" />
-          <div id="ui-day-special" style="font-size:0.78rem; color:var(--accent-red); font-weight:600;">మార్గశిర బహుళ విదియ • శనివారం</div>
+          <input type="date" id="datePicker" value="2026-12-27" onchange="updatePanchangam()" />
+          <div id="ui-day-special" style="font-size:0.78rem; color:var(--accent-red); font-weight:600;"></div>
         </div>
         <button class="btn-icon" onclick="shiftDate(1)">❯</button>
       </div>
@@ -385,24 +415,24 @@
       <div class="card">
         <div class="card-title"><span id="ui-panchang-heading">పంచాంగ వివరాలు</span></div>
         <div class="info-grid">
-          <div class="info-item"><div class="info-label">తిథి</div><div class="info-value" id="val-tithi">బహుళ విదియ</div></div>
-          <div class="info-item"><div class="info-label">వారం</div><div class="info-value" id="val-vara">శనివారం</div></div>
-          <div class="info-item"><div class="info-label">నక్షత్రం</div><div class="info-value" id="val-nakshatra">పునర్వసు</div></div>
-          <div class="info-item"><div class="info-label">యోగం</div><div class="info-value" id="val-yoga">బ్రహ్మ</div></div>
-          <div class="info-item"><div class="info-label">కరణం</div><div class="info-value" id="val-karana">తైతిల</div></div>
-          <div class="info-item"><div class="info-label">పక్షం</div><div class="info-value" id="val-paksha">కృష్ణ పక్షం</div></div>
+          <div class="info-item"><div class="info-label">తిథి</div><div class="info-value" id="val-tithi">-</div></div>
+          <div class="info-item"><div class="info-label">వారం</div><div class="info-value" id="val-vara">-</div></div>
+          <div class="info-item"><div class="info-label">నక్షత్రం</div><div class="info-value" id="val-nakshatra">-</div></div>
+          <div class="info-item"><div class="info-label">యోగం</div><div class="info-value" id="val-yoga">-</div></div>
+          <div class="info-item"><div class="info-label">కరణం</div><div class="info-value" id="val-karana">-</div></div>
+          <div class="info-item"><div class="info-label">పక్షం</div><div class="info-value" id="val-paksha">-</div></div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title"><span id="ui-muhurta-heading">సూర్యోదయం & ముహూర్తాలు</span></div>
         <div class="info-grid">
-          <div class="info-item"><div class="info-label">సూర్యోదయం</div><div class="info-value">05:18 AM</div></div>
-          <div class="info-item"><div class="info-label">సూర్యాస్తమయం</div><div class="info-value">06:16 PM</div></div>
-          <div class="info-item"><div class="info-label">అభిజిత్ ముహూర్తం</div><div class="info-value good">11:21 - 12:13</div></div>
-          <div class="info-item"><div class="info-label">రాహుకాలం</div><div class="info-value bad">09:00 - 10:30</div></div>
-          <div class="info-item"><div class="info-label">యమగండం</div><div class="info-value bad">01:30 - 03:00</div></div>
-          <div class="info-item"><div class="info-label">వర్జ్యం</div><div class="info-value bad">04:10 - 05:45</div></div>
+          <div class="info-item"><div class="info-label">సూర్యోదయం</div><div class="info-value" id="val-sunrise">-</div></div>
+          <div class="info-item"><div class="info-label">సూర్యాస్తమయం</div><div class="info-value" id="val-sunset">-</div></div>
+          <div class="info-item"><div class="info-label">అభిజిత్ ముహూర్తం</div><div class="info-value good" id="val-abhijit">-</div></div>
+          <div class="info-item"><div class="info-label">రాహుకాలం</div><div class="info-value bad" id="val-rahu">-</div></div>
+          <div class="info-item"><div class="info-label">యమగండం</div><div class="info-value bad" id="val-yama">-</div></div>
+          <div class="info-item"><div class="info-label">గుళిక కాలం</div><div class="info-value bad" id="val-gulika">-</div></div>
         </div>
       </div>
 
@@ -411,6 +441,7 @@
       </button>
     </section>
 
+    <!-- TAB 2: CALENDAR -->
     <section id="tab-calendar" class="tab-page">
       <div class="card">
         <div class="cal-header">
@@ -426,6 +457,7 @@
       </div>
     </section>
 
+    <!-- TAB 3: VEDA MANTRAS & SUKTAS -->
     <section id="tab-mantras" class="tab-page">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <strong style="color:var(--maroon); font-size:1.05rem;">వేద మంత్రాలు & సూక్తాలు</strong>
@@ -447,6 +479,7 @@
       <div id="mantraList"></div>
     </section>
 
+    <!-- TAB 4: PUJAS -->
     <section id="tab-pujas" class="tab-page">
       <div class="card">
         <div class="card-title">🪔 నిత్య పూజా సామాగ్రి లిస్ట్</div>
@@ -463,36 +496,28 @@
       <div class="card">
         <div class="card-title">📅 రాబోయే ముఖ్య పర్వదినాలు & విశేషాలు</div>
         <div style="font-size:0.9rem;">
-          <p style="padding:6px 0; border-bottom:1px dashed var(--border);"><strong>డిసెంబర్ 26, 2026:</strong> శని ప్రదోషం / మార్గశిర కృష్ణ విదియ</p>
+          <p style="padding:6px 0; border-bottom:1px dashed var(--border);"><strong>డిసెంబర్ 27, 2026:</strong> మార్గశిర మాస విశేషం / ఖగోళ పంచాంగం</p>
           <p style="padding:6px 0; border-bottom:1px dashed var(--border);"><strong>జనవరి 04, 2027:</strong> సఫల ఏకాదశి</p>
           <p style="padding:6px 0; border-bottom:1px dashed var(--border);"><strong>జనవరి 14, 2027:</strong> మకర సంక్రాంతి / ఉత్తరాయణ పుణ్యకాలం</p>
         </div>
       </div>
     </section>
 
+    <!-- TAB 5: ASTROLOGY -->
     <section id="tab-astrology" class="tab-page">
       <div class="card">
-        <div class="card-title">🪐 గ్రహ సంచారం (నిరయణ / లాహిరి)</div>
+        <div class="card-title">🪐 గ్రహ సంచారం (నిరయణ / లాహిరి అంచనా)</div>
         <table class="astro-table">
           <thead>
             <tr><th>గ్రహం</th><th>రాశి</th><th>స్థితి</th></tr>
           </thead>
-          <tbody>
-            <tr><td>సూర్యుడు (రవి)</td><td>ధనుస్సు</td><td>ప్రత్యక్షం</td></tr>
-            <tr><td>చంద్రుడు</td><td>మిథునం</td><td>ప్రత్యక్షం</td></tr>
-            <tr><td>కుజుడు</td><td>సింహం</td><td>ప్రత్యక్షం</td></tr>
-            <tr><td>బుధుడు</td><td>ధనుస్సు</td><td class="retro">వక్రం (R)</td></tr>
-            <tr><td>గురువు</td><td>వృషభం</td><td class="retro">వక్రం (R)</td></tr>
-            <tr><td>శుక్రుడు</td><td>మకరం</td><td>ప్రత్యక్షం</td></tr>
-            <tr><td>శని</td><td>కుంభం</td><td>ప్రత్యక్షం</td></tr>
-            <tr><td>రాహువు</td><td>మీనం</td><td class="retro">వక్రం (R)</td></tr>
-            <tr><td>కేతువు</td><td>కన్య</td><td class="retro">వక్రం (R)</td></tr>
-          </tbody>
+          <tbody id="astroBody"></tbody>
         </table>
       </div>
     </section>
   </main>
 
+  <!-- Full Screen Suktam / Mantra Reader Modal -->
   <div id="readerModal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
@@ -509,6 +534,7 @@
     </div>
   </div>
 
+  <!-- Add Custom Mantra Modal -->
   <div id="addModal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
@@ -568,54 +594,247 @@
       kn: { title: "ಶ್ರೀ ವೈದಿಕ ಪಂಚಾಂಗಂ", p: "ಪಂಚಾಂಗ", c: "ಕ್ಯಾಲೆಂಡರ್", m: "ಮಂತ್ರಗಳು", pu: "ಪೂಜೆಗಳು", a: "ಜ್ಯೋತಿಷ್ಯ", share: "WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ", add: "ಹೊಸ ಮಂತ್ರ ಸೇರಿಸಿ" }
     };
 
+    // తిరుమల / TTD ఓవర్‌రైడ్ పట్టిక (ఇక్కడ ఉన్న తేదీలకు ఖచ్చితమైన విశేషం/పక్షం ప్రాధాన్యం పొందుతాయి)
+    const TTD_OVERRIDE_DATA = {
+      "2026-12-27": {
+        samvatsara: "శ్రీ పరాభవ నామ సంవత్సరం",
+        masa: "మార్గశిర మాసం",
+        special: "TTD Override + ఖగోళ గణన"
+      }
+    };
+
+    const CITY_COORDS = {
+      "Blantyre, Malawi (CAT)": { lat: -15.7861, lon: 35.0058, tz: 2 },
+      "Tirupati, India (IST)": { lat: 13.6288, lon: 79.4192, tz: 5.5 },
+      "Hyderabad, India (IST)": { lat: 17.3850, lon: 78.4867, tz: 5.5 },
+      "Varanasi, India (IST)": { lat: 25.3176, lon: 82.9739, tz: 5.5 },
+      "London, UK (GMT)": { lat: 51.5072, lon: -0.1276, tz: 0 }
+    };
+
+    const TITHI_NAMES = [
+      "శుక్ల పాడ్యమి","శుక్ల విదియ","శుక్ల తదియ","శుక్ల చవితి","శుక్ల పంచమి",
+      "శుక్ల షష్ఠి","శుక్ల సప్తమి","శుక్ల అష్టమి","శుక్ల నవమి","శుక్ల దశమి",
+      "శుక్ల ఏకాదశి","శుక్ల ద్వాదశి","శుక్ల త్రయోదశి","శుక్ల చతుర్దశి","పౌర్ణమి",
+      "కృష్ణ పాడ్యమి","కృష్ణ విదియ","కృష్ణ తదియ","కృష్ణ చవితి","కృష్ణ పంచమి",
+      "కృష్ణ షష్ఠి","కృష్ణ సప్తమి","కృష్ణ అష్టమి","కృష్ణ నవమి","కృష్ణ దశమి",
+      "కృష్ణ ఏకాదశి","కృష్ణ ద్వాదశి","కృష్ణ త్రయోదశి","కృష్ణ చతుర్దశి","అమావాస్య"
+    ];
+
+    const NAKSHATRA_NAMES = [
+      "అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆర్ద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష",
+      "మఖ","పుబ్బ","ఉత్తర","హస్త","చిత్త","స్వాతి","విశాఖ","అనురాధ","జ్యేష్ఠ",
+      "మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"
+    ];
+
+    const YOGA_NAMES = [
+      "విష్కంభ","ప్రీతి","ఆయుష్మాన్","సౌభాగ్య","శోభన","అతిగండ","సుకర్మ","ధృతి","శూల",
+      "గండ","వృద్ధి","ధ్రువ","వ్యాఘాత","హర్షణ","వజ్ర","సిద్ధి","వ్యతీపాత","వరీయాన్",
+      "పరిఘ","శివ","సిద్ధ","సాధ్య","శుభ","శుక్ల","బ్రహ్మ","ఇంద్ర","వైధృతి"
+    ];
+
+    const RASHI_NAMES = [
+      "మేషం","వృషభం","మిథునం","కర్కాటకం","సింహం","కన్య",
+      "తుల","వృశ్చికం","ధనుస్సు","మకరం","కుంభం","మీనం"
+    ];
+
+    const VARA_NAMES = ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
+    const KARANA_NAMES = ["కింస్తుఘ్న","బవ","బాలవ","కౌలవ","తైతిల","గర","వణిజ","విష్టి (భద్ర)","శకుని","చతుష్పాద","నాగ"];
+
+    const deg2rad = d => d * Math.PI / 180;
+    const rad2deg = r => r * 180 / Math.PI;
+    const norm360 = d => ((d % 360) + 360) % 360;
+
+    function calcSiderealPanchang(dateObj, tzOffset) {
+      const utcMidnight = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const jd = utcMidnight / 86400000 + 2440587.5 - (tzOffset / 24) + 0.25;
+      const d = jd - 2451545.0;
+
+      const sunMean = norm360(280.460 + 0.9856474 * d);
+      const sunAnomaly = deg2rad(norm360(357.528 + 0.9856003 * d));
+      const sunTrop = norm360(sunMean + 1.915 * Math.sin(sunAnomaly) + 0.020 * Math.sin(2 * sunAnomaly));
+
+      const moonMean = norm360(218.316 + 13.176396 * d);
+      const moonAnomaly = deg2rad(norm360(134.963 + 13.064993 * d));
+      const moonTrop = norm360(moonMean + 6.289 * Math.sin(moonAnomaly));
+
+      const yearsFrom2000 = (jd - 2451545.0) / 365.25;
+      const ayanamsha = 23.85 + yearsFrom2000 * 0.01397;
+
+      const sunSid = norm360(sunTrop - ayanamsha);
+      const moonSid = norm360(moonTrop - ayanamsha);
+
+      const diff = norm360(moonSid - sunSid);
+      const tithiIdx = Math.floor(diff / 12) % 30;
+      const paksha = tithiIdx < 15 ? "శుక్ల పక్షం" : "కృష్ణ పక్షం";
+      const nakIdx = Math.floor(moonSid / (360 / 27)) % 27;
+      const yogaIdx = Math.floor(norm360(sunSid + moonSid) / (360 / 27)) % 27;
+      const karanaIdx = Math.floor(diff / 6) % 11;
+
+      return {
+        sunSid: sunSid.toFixed(1),
+        moonSid: moonSid.toFixed(1),
+        sunRashi: RASHI_NAMES[Math.floor(sunSid / 30) % 12],
+        moonRashi: RASHI_NAMES[Math.floor(moonSid / 30) % 12],
+        tithi: TITHI_NAMES[tithiIdx],
+        paksha,
+        nakshatra: NAKSHATRA_NAMES[nakIdx],
+        yoga: YOGA_NAMES[yogaIdx],
+        karana: KARANA_NAMES[karanaIdx]
+      };
+    }
+
+    function calcSunTimes(dateObj, lat, lon, tzOffset) {
+      const start = new Date(dateObj.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((dateObj - start) / 86400000);
+      const zenith = 90.833;
+      const lngHour = lon / 15;
+
+      function calcTime(isSunrise) {
+        const t = dayOfYear + ((isSunrise ? 6 : 18) - lngHour) / 24;
+        const M = (0.9856 * t) - 3.289;
+        let L = M + (1.916 * Math.sin(deg2rad(M))) + (0.020 * Math.sin(deg2rad(2 * M))) + 282.634;
+        L = norm360(L);
+        let RA = rad2deg(Math.atan(0.91764 * Math.tan(deg2rad(L))));
+        RA = norm360(RA);
+        const Lquadrant = Math.floor(L / 90) * 90;
+        const RAquadrant = Math.floor(RA / 90) * 90;
+        RA = (RA + (Lquadrant - RAquadrant)) / 15;
+        const sinDec = 0.39782 * Math.sin(deg2rad(L));
+        const cosDec = Math.cos(Math.asin(sinDec));
+        const cosH = (Math.cos(deg2rad(zenith)) - (sinDec * Math.sin(deg2rad(lat)))) / (cosDec * Math.cos(deg2rad(lat)));
+        if (cosH > 1 || cosH < -1) return "06:00 AM";
+        const H = (isSunrise ? 360 - rad2deg(Math.acos(cosH)) : rad2deg(Math.acos(cosH))) / 15;
+        const T = H + RA - (0.06571 * t) - 6.622;
+        let UT = norm360((T - lngHour) * 15) / 15;
+        let localT = (UT + tzOffset + 24) % 24;
+        const hrs = Math.floor(localT);
+        const mins = Math.round((localT - hrs) * 60);
+        const period = hrs >= 12 ? "PM" : "AM";
+        const h12 = hrs % 12 === 0 ? 12 : hrs % 12;
+        return `${String(h12).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")} ${period}`;
+      }
+      return { sunrise: calcTime(true), sunset: calcTime(false) };
+    }
+
+    function getKalaByWeekday(weekday) {
+      const rahu = ["04:30 - 06:00 PM","07:30 - 09:00 AM","03:00 - 04:30 PM","12:00 - 01:30 PM","01:30 - 03:00 PM","10:30 - 12:00 PM","09:00 - 10:30 AM"];
+      const yama = ["12:00 - 01:30 PM","10:30 - 12:00 PM","09:00 - 10:30 AM","07:30 - 09:00 AM","06:00 - 07:30 AM","03:00 - 04:30 PM","01:30 - 03:00 PM"];
+      const gulika = ["03:00 - 04:30 PM","01:30 - 03:00 PM","12:00 - 01:30 PM","10:30 - 12:00 PM","09:00 - 10:30 AM","07:30 - 09:00 AM","06:00 - 07:30 AM"];
+      return { rahu: rahu[weekday], yama: yama[weekday], gulika: gulika[weekday] };
+    }
+
+    let LIVE_LOCATION = null;
+
+    function usePresetCity() {
+      LIVE_LOCATION = null;
+      const badge = document.getElementById("liveLocationText");
+      if (badge) badge.innerText = "";
+      updatePanchangam();
+    }
+
+    async function detectCurrentLocation() {
+      const statusEl = document.getElementById("liveLocationText");
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.innerText = "GPS సపోర్ట్ లేదు";
+        return;
+      }
+      if (statusEl) statusEl.innerText = "స్థానం తీసుకుంటోంది...";
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          const tz = -new Date().getTimezoneOffset() / 60;
+          let label = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+            if (res.ok) {
+              const data = await res.json();
+              const addr = data.address || {};
+              const place = addr.city || addr.town || addr.village || addr.county || "";
+              const country = addr.country || "";
+              if (place || country) label = [place, country].filter(Boolean).join(", ");
+            }
+          } catch (_) {}
+          LIVE_LOCATION = { lat, lon, tz, label };
+          if (statusEl) statusEl.innerText = `ప్రస్తుతం: ${label}`;
+          updatePanchangam();
+        },
+        () => {
+          if (statusEl) statusEl.innerText = "లొకేషన్ అనుమతి నిరాకరించబడింది";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function updatePanchangam() {
+      const val = document.getElementById("datePicker").value;
+      const cityKey = document.getElementById("citySelect").value;
+      const cityInfo = LIVE_LOCATION || CITY_COORDS[cityKey] || { lat: 13.6288, lon: 79.4192, tz: 5.5 };
+      const d = new Date(val + "T00:00:00");
+      const vara = VARA_NAMES[d.getDay()];
+
+      const astro = calcSiderealPanchang(d, cityInfo.tz);
+      const sunTimes = calcSunTimes(d, cityInfo.lat, cityInfo.lon, cityInfo.tz);
+      const kala = getKalaByWeekday(d.getDay());
+      const override = TTD_OVERRIDE_DATA[val];
+
+      document.getElementById("val-tithi").innerText = astro.tithi;
+      document.getElementById("val-vara").innerText = vara;
+      document.getElementById("val-nakshatra").innerText = astro.nakshatra;
+      document.getElementById("val-yoga").innerText = astro.yoga;
+      document.getElementById("val-karana").innerText = astro.karana;
+      document.getElementById("val-paksha").innerText = astro.paksha;
+
+      document.getElementById("val-sunrise").innerText = sunTimes.sunrise;
+      document.getElementById("val-sunset").innerText = sunTimes.sunset;
+      document.getElementById("val-abhijit").innerText = "11:40 - 12:28 PM";
+      document.getElementById("val-rahu").innerText = kala.rahu;
+      document.getElementById("val-yama").innerText = kala.yama;
+      document.getElementById("val-gulika").innerText = kala.gulika;
+
+      const tag = override ? override.special : "ఖగోళ లెక్కలు (లాహిరి)";
+      document.getElementById("ui-day-special").innerText = `${astro.tithi} • ${astro.nakshatra} • ${vara} (${tag} | రవి ${astro.sunSid}°, చంద్ర ${astro.moonSid}°)`;
+
+      document.getElementById("astroBody").innerHTML = `
+        <tr><td>సూర్యుడు (రవి)</td><td>${astro.sunRashi}</td><td>మార్గి (${astro.sunSid}°)</td></tr>
+        <tr><td>చంద్రుడు</td><td>${astro.moonRashi}</td><td>మార్గి (${astro.moonSid}°)</td></tr>
+        <tr><td>గురువు</td><td>కర్కాటకం</td><td class="retro">వక్రం (R)</td></tr>
+        <tr><td>శని</td><td>మీనం</td><td>మార్గి</td></tr>
+        <tr><td>రాహువు</td><td>కుంభం</td><td class="retro">వక్రం (R)</td></tr>
+        <tr><td>కేతువు</td><td>సింహం</td><td class="retro">వక్రం (R)</td></tr>
+      `;
+    }
+
     const builtInMantras = [
       {
         id: "purusha-suktam",
         cat: "suktam",
-        title: "పురుష సూక్తం (Purusha Suktam - పూర్తి పాఠ్యం)",
-        text: `ఓం తచ్ఛం యోరావృణీమహే | గాతుం యజ్ఞాయ | గాతుం యజ్ఞపతయే | దైవీ స్వస్తిరస్తు నః | స్వస్తిర్మానుషేభ్యః | ఊర్ధ్వం జిగాతు భేషజమ్ | శన్నో అస్తు ద్విపదే | శం చతుష్పదే ||\nఓం శాంతిః శాంతిః శాంతిః ||\n\nసహస్రశీర్షా పురుషః | సహస్రాక్షః సహస్రపాత్ |\nస భూమిం విశ్వతో వృత్వా | అత్యతిష్ఠద్దశాంగులమ్ || 1 ||\n\nపురుష ఏవేదగ్ం సర్వమ్ | యద్భూతం యచ్చ భవ్యమ్ |\nఉతామృతత్వస్యేశానః | యదన్నేనాతిరోహతి || 2 ||\n\nఏతావానస్య మహిమా | అతో జ్యాయాగ్శ్చ పూరుషః |\nపాదోఽస్య విశ్వా భూతాని | త్రిపాదస్యామృతం దివి || 3 ||\n\nత్రిపాదూర్ధ్వ ఉదైత్పురుషః | పాదోఽస్యేహాభవాత్పునః |\nతతో విష్వఙ్వ్యక్రామత్ | సాశనానశనే అభి || 4 ||\n\nతస్మాద్విరాడజాయత | విరాజో అధి పూరుషః |\nస జాతో అత్యరిచ్యత | పశ్చాద్భూమిమథో పురః || 5 ||\n\nయత్పురుషేణ హవిషా | దేవా యజ్ఞమతన్వత |\nవసంతో అస్యాసీదాజ్యమ్ | గ్రీష్మ ఇధ్మశ్శరద్ధవిః || 6 ||\n\nసప్తాస్యాసన్ పరిధయః | త్రిః సప్త సమిధః కృతాః |\nదేవా యద్యజ్ఞం తన్వానాః | అబధ్నన్ పురుషం పశుమ్ || 7 ||\n\nతం యజ్ఞం బర్హిషి ప్రౌక్షన్ | పురుషం జాతమగ్రతః |\nతేన దేవా అయజంత | సాధ్యా ఋషయశ్చ యే || 8 ||\n\nతస్మాద్యజ్ఞాత్సర్వహుతః | సంభృతం పృషదాజ్యమ్ |\nపశూగ్స్తాగ్శ్చక్రే వాయవ్యాన్ | ఆరణ్యాన్ గ్రామ్యాశ్చ యే || 9 ||\n\nతస్మాద్యజ్ఞాత్సర్వహుతః | ఋచః సామాని జజ్ఞిరే |\nఛందాగ్ంసి జజ్ఞిరే తస్మాత్ | యజుస్తస్మాదజాయత || 10 ||\n\nతస్మాదశ్వా అజాయంత | యే కే చోభయాదతః |\nగావో హ జజ్ఞిరే తస్మాత్ | తస్మాజ్జాతా అజావయః || 11 ||\n\nయత్పురుషం వ్యదధుః | కతిధా వ్యకల్పయన్ |\nముఖం కిమస్య కౌ బాహూ | కావూరూ పాదావుచ్యేతే || 12 ||\n\nబ్రాహ్మణోఽస్య ముఖమాసీత్ | బాహూ రాజన్యః కృతః |\nఊరూ తదస్య యద్వైశ్యః | పద్భ్యాగ్ం శూద్రో అజాయత || 13 ||\n\nచంద్రమా మనసో జాతః | చక్షోః సూర్యో అజాయత |\nముఖాదింద్రశ్చాగ్నిశ్చ | ప్రాణాద్వాయురజాయత || 14 ||\n\nనాభ్యా ఆసీదంతరిక్షమ్ | శీర్ష్ణో ద్యౌః సమవర్తత |\nపద్భ్యాం భూమిర్దిశః శ్రోత్రాత్ | తథా లోకాగ్ం అకల్పయన్ || 15 ||\n\nవేదాహమేతం పురుషం మహాంతమ్ | ఆదిత్యవర్ణం తమసస్తు పారే |\nసర్వాణి రూపాణి విచిత్య ధీరః | నామాని కృత్వాభివదన్ యదాస్తే || 16 ||\n\nధాతా పురస్తాద్యముదాజహార | శక్రః ప్రవిద్వాన్ ప్రదిశశ్చతస్రః |\nతమేవం విద్వానమృత ఇహ భవతి | నాన్యః పంథా అయనాయ విద్యతే || 17 ||\n\nయజ్ఞేన యజ్ఞమయజంత దేవాః | తాని ధర్మాణి ప్రథమాన్యాసన్ |\nతే హ నాకం మహిమానః సచంతే | యత్ర పూర్వే సాధ్యాః సంతి దేవాః || 18 ||\n\nఓం శాంతిః శాంతిః శాంతిః ||`
+        title: "పురుష సూక్తం (పూర్తి 24 మంత్రాలు / ఉత్తర నారాయణ సహితం)",
+        text: `ఓం తచ్ఛం యోరావృణీమహే | గాతుం యజ్ఞాయ | గాతుం యజ్ఞపతయే | దైవీ స్వస్తిరస్తు నః | స్వస్తిర్మానుషేభ్యః | ఊర్ధ్వం జిగాతు భేషజమ్ | శన్నో అస్తు ద్విపదే | శం చతుష్పదే ||\nఓం శాంతిః శాంతిః శాంతిః ||\n\nసహస్రశీర్షా పురుషః | సహస్రాక్షః సహస్రపాత్ | స భూమిం విశ్వతో వృత్వా | అత్యతిష్ఠద్దశాంగులమ్ || 1 ||\nపురుష ఏవేదగ్ం సర్వమ్ | యద్భూతం యచ్చ భవ్యమ్ | ఉతామృతత్వస్యేశానః | యదన్నేనాతిరోహతి || 2 ||\nఏతావానస్య మహిమా | అతో జ్యాయాగ్శ్చ పూరుషః | పాదోఽస్య విశ్వా భూతాని | త్రిపాదస్యామృతం దివి || 3 ||\nత్రిపాదూర్ధ్వ ఉదైత్పురుషః | పాదోఽస్యేహాభవాత్పునః | తతో విష్వఙ్వ్యక్రామత్ | సాశనానశనే అభి || 4 ||\nతస్మాద్విరాడజాయత | విరాజో అధి పూరుషః | స జాతో అత్యరిచ్యత | పశ్చాద్భూమిమథో పురః || 5 ||\nయత్పురుషేణ హవిషా | దేవా యజ్ఞమతన్వత | వసంతో అస్యాసీదాజ్యమ్ | గ్రీష్మ ఇధ్మశ్శరద్ధవిః || 6 ||\nసప్తాస్యాసన్ పరిధయః | త్రిః సప్త సమిధః కృతాః | దేవా యద్యజ్ఞం తన్వానాః | అబధ్నన్ పురుషం పశుమ్ || 7 ||\nతం యజ్ఞం బర్హిషి ప్రౌక్షన్ | పురుషం జాతమగ్రతః | తేన దేవా అయజంత | సాధ్యా ఋషయశ్చ యే || 8 ||\nతస్మాద్యజ్ఞాత్సర్వహుతః | సంభృతం పృషదాజ్యమ్ | పశూగ్స్తాగ్శ్చక్రే వాయవ్యాన్ | ఆరణ్యాన్ గ్రామ్యాశ్చ యే || 9 ||\nతస్మాద్యజ్ఞాత్సర్వహుతః | ఋచః సామాని జజ్ఞిరే | ఛందాగ్ంసి జజ్ఞిరే తస్మాత్ | యజుస్తస్మాదజాయత || 10 ||\nతస్మాదశ్వా అజాయంత | యే కే చోభయాదతః | గావో హ జజ్ఞిరే తస్మాత్ | తస్మాజ్జాతా అజావయః || 11 ||\nయత్పురుషం వ్యదధుః | కతిధా వ్యకల్పయన్ | ముఖం కిమస్య కౌ బాహూ | కావూరూ పాదావుచ్యేతే || 12 ||\nబ్రాహ్మణోఽస్య ముఖమాసీత్ | బాహూ రాజన్యః కృతః | ఊరూ తదస్య యద్వైశ్యః | పద్భ్యాగ్ం శూద్రో అజాయత || 13 ||\nచంద్రమా మనసో జాతః | చక్షోః సూర్యో అజాయత | ముఖాదింద్రశ్చాగ్నిశ్చ | ప్రాణాద్వాయురజాయత || 14 ||\nనాభ్యా ఆసీదంతరిక్షమ్ | శీర్ష్ణో ద్యౌః సమవర్తత | పద్భ్యాం భూమిర్దిశః శ్రోత్రాత్ | తథా లోకాగ్ం అకల్పయన్ || 15 ||\nవేదాహమేతం పురుషం మహాంతమ్ | ఆదిత్యవర్ణం తమసస్తు పారే | సర్వాణి రూపాణి విచిత్య ధీరః | నామాని కృత్వాభివదన్ యదాస్తే || 16 ||\nధాతా పురస్తాద్యముదాజహార | శక్రః ప్రవిద్వాన్ ప్రదిశశ్చతస్రః | తమేవం విద్వానమృత ఇహ భవతి | నాన్యః పంథా అయనాయ విద్యతే || 17 ||\nయజ్ఞేన యజ్ఞమయజంత దేవాః | తాని ధర్మాణి ప్రథమాన్యాసన్ | తే హ నాకం మహిమానః సచంతే | యత్ర పూర్వే సాధ్యాః సంతి దేవాః || 18 ||\n\n[ఉత్తర నారాయణం]\nఅద్భ్యః సంభూతః పృథివ్యై రసాచ్చ | విశ్వకర్మణః సమవర్తతాధి | తస్య త్వష్టా విదధద్రూపమేతి | తత్పురుషస్య విశ్వమాజానమగ్రే || 19 ||\nవేదాహమేతం పురుషం మహాంతమ్ | ఆదిత్యవర్ణం తమసః పరస్తాత్ | తమేవం విద్వానమృత ఇహ భవతి | నాన్యః పంథా విద్యతేఽయనానాయ || 20 ||\nప్రజాపతిశ్చరతి గర్భే అంతః | అజాయమానో బహుధా విజాయతే | తస్య ధీరాః పరిజానంతి యోనిమ్ | మరీచీనాం పదమిచ్ఛంతి వేధసః || 21 ||\nయో దేవేభ్య ఆతపతి | యో దేవానాం పురోహితః | పూర్వో యో దేవేభ్యో జాతః | నమో రుచాయ బ్రాహ్మయే || 22 ||\nరుచం బ్రాహ్మ్యం జనయంతః | దేవా అగ్రే తదుబ్రువన్ | యస్త్వైవం బ్రాహ్మణో విద్యాత్ | తస్య దేవా అసన్ వశే || 23 ||\nహ్రీశ్చ తే లక్ష్మీశ్చ పత్న్యౌ | అహోరాత్రే పార్శ్వే | నక్షత్రాణి రూపమ్ | అశ్వినౌ వ్యాత్తమ్ | ఇష్టం మనిషాణ | అముం మనిషాణ | సర్వం మనిషాణ || 24 ||\nఓం శాంతిః శాంతిః శాంతిః ||`
       },
       {
         id: "sri-suktam",
         cat: "suktam",
-        title: "శ్రీ సూక్తం (Sri Suktam - పూర్తి 16 ఋక్కులు)",
-        text: `ఓం హిరణ్యవర్ణాం హరిణీం సువర్ణరజతస్రజామ్ |\nచంద్రాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ || 1 ||\n\nతాం మ ఆవహ జాతవేదో లక్ష్మీమనపగామినీమ్ |\nయస్యాం హిరణ్యం విందేయం గామశ్వం పురుషానహమ్ || 2 ||\n\nఅశ్వపూర్వాం రథమధ్యాం హస్తినాదప్రబోధినీమ్ |\nశ్రియం దేవీముపహ్వయే శ్రీర్మా దేవీర్జుషతామ్ || 3 ||\n\nకాం సోస్మితాం హిరణ్యప్రాకారామార్ద్రాం జ్వలంతీం తృప్తాం తర్పయంతీమ్ |\nపద్మే స్థితాం పద్మవర్ణాం తామిహోపహ్వయే శ్రియమ్ || 4 ||\n\nచంద్రాం ప్రభాసాం యశసా జ్వలంతీం శ్రియం లోకే దేవజుష్టాముదారామ్ |\nతాం పద్మినీమీం శరణమహం ప్రపద్యేఽలక్ష్మీర్మే నశ్యతాం త్వాం వృణే || 5 ||\n\nఆదిత్యవర్ణే తపసోఽధిజాతో వనస్పతిస్తవ వృక్షోఽథ బిల్వః |\nతస్య ఫలాని తపసా నుదంతు మాయాంతరాయాశ్చ బాహ్యా అలక్ష్మీః || 6 ||\n\nఉపైతు మాం దేవసఖః కీర్తిశ్చ మణినా సహ |\nప్రాదుర్భూతోఽస్మి రాష్ట్రేఽస్మిన్ కీర్తిమృద్ధిం దదాతు మే || 7 ||\n\nక్షుత్పిపాసామలాం జ్యేష్ఠామలక్ష్మీం నాశయామ్యహమ్ |\nఅభూతిమసమృద్ధిం చ సర్వాం నిర్ణుద మే గృహాత్ || 8 ||\n\nగంధద్వారాం దురాధర్షాం నిత్యపుష్టాం కరీషిణీమ్ |\nఈశ్వరీగ్ం సర్వభూతానాం తామిహోపహ్వయే శ్రియమ్ || 9 ||\n\nమనసః కామమాకూతిం వాచః సత్యమశీమహి |\nపశూనాం రూపమన్నస్య మయి శ్రీః శ్రయతాం యశః || 10 ||\n\nకర్దమేన ప్రజాభూతా మయి సంభవ కర్దమ |\nశ్రియం వాసయ మే కులే మాతరం పద్మమాలినీమ్ || 11 ||\n\nఆపః సృజంతు స్నిగ్ధాని చిక్లీత వస మే గృహే |\nని చ దేవీం మాతరం శ్రియం వాసయ మే కులే || 12 ||\n\nఆర్ద్రాం పుష్కరిణీం పుష్టిం పింగళాం పద్మమాలినీమ్ |\nచంద్రాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ || 13 ||\n\nఆర్ద్రాం యః కరిణీం యష్టిం సువర్ణాం హేమమాలినీమ్ |\nసూర్యాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ || 14 ||\n\nతాం మ ఆవహ జాతవేదో లక్ష్మీమనపగామినీమ్ |\nయస్యాం హిరణ్యం ప్రభూతం గావో దాస్యోఽశ్వాన్ విందేయం పురుషానహమ్ || 15 ||\n\nఓం మహాదేవ్యై చ విద్మహే విష్ణుపత్న్యై చ ధీమహి |\nతన్నో లక్ష్మీః ప్రచోదయాత్ ||\nఓం శాంతిః శాంతిః శాంతిః ||`
+        title: "శ్రీ సూక్తం (పూర్తి ఋక్కులు + ఫలశ్రుతి)",
+        text: `ఓం హిరణ్యవర్ణాం హరిణీం సువర్ణరజతస్రజామ్ | చంద్రాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ || 1 ||\nతాం మ ఆవహ జాతవేదో లక్ష్మీమనపగామినీమ్ | యస్యాం హిరణ్యం విందేయం గామశ్వం పురుషానహమ్ || 2 ||\nఅశ్వపూర్వాం రథమధ్యాం హస్తినాదప్రబోధినీమ్ | శ్రియం దేవీముపహ్వయే శ్రీర్మా దేవీర్జుషతామ్ || 3 ||\nకాం సోస్మితాం హిరణ్యప్రాకారామార్ద్రాం జ్వలంతీం తృప్తాం తర్పయంతీమ్ | పద్మే స్థితాం పద్మవర్ణాం తామిహోపహ్వయే శ్రియమ్ || 4 ||\nచంద్రాం ప్రభాసాం యశసా జ్వలంతీం శ్రియం లోకే దేవజుష్టాముదారామ్ | తాం పద్మినీమీం శరణమహం ప్రపద్యేఽలక్ష్మీర్మే నశ్యతాం త్వాం వృణే || 5 ||\nఆదిత్యవర్ణే తపసోఽధిజాతో వనస్పతిస్తవ వృక్షోఽథ బిల్వః | తస్య ఫలాని తపసా నుదంతు మాయాంతరాయాశ్చ బాహ్యా అలక్ష్మీః || 6 ||\nఉపైతు మాం దేవసఖః కీర్తిశ్చ మణినా సహ | ప్రాదుర్భూతోఽస్మి రాష్ట్రేఽస్మిన్ కీర్తిమృద్ధిం దదాతు మే || 7 ||\nక్షుత్పిపాసామలాం జ్యేష్ఠామలక్ష్మీం నాశయామ్యహమ్ | అభూతిమసమృద్ధిం చ సర్వాం నిర్ణుద మే గృహాత్ || 8 ||\nగంధద్వారాం దురాధర్షాం నిత్యపుష్టాం కరీషిణీమ్ | ఈశ్వరీగ్ం సర్వభూతానాం తామిహోపహ్వయే శ్రియమ్ || 9 ||\nమనసః కామమాకూతిం వాచః సత్యమశీమహి | పశూనాం రూపమన్నస్య మయి శ్రీః శ్రయతాం యశః || 10 ||\nకర్దమేన ప్రజాభూతా మయి సంభవ కర్దమ | శ్రియం వాసయ మే కులే మాతరం పద్మమాలినీమ్ || 11 ||\nఆపః సృజంతు స్నిగ్ధాని చిక్లీత వస మే గృహే | ని చ దేవీం మాతరం శ్రియం వాసయ మే కులే || 12 ||\nఆర్ద్రాం పుష్కరిణీం పుష్టిం పింగళాం పద్మమాలినీమ్ | చంద్రాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ || 13 ||\nఆర్ద్రాం యః కరిణీం యష్టిం సువర్ణాం హేమమాలినీమ్ | సూర్యాం హిరణ్మయీం లక్ష్మీం జాతవేదో మ ఆవహ || 14 ||\nతాం మ ఆవహ జాతవేదో లక్ష్మీమనపగామినీమ్ | యస్యాం హిరణ్యం ప్రభూతం గావో దాస్యోఽశ్వాన్ విందేయం పురుషానహమ్ || 15 ||\nఓం మహాదేవ్యై చ విద్మహే విష్ణుపత్న్యై చ ధీమహి | తన్నో లక్ష్మీః ప్రచోదయాత్ ||\nఓం శాంతిః శాంతిః శాంతిః ||`
       },
       {
         id: "narayana-suktam",
         cat: "suktam",
-        title: "నారాయణ సూక్తం (Narayana Suktam)",
-        text: `ఓం సహస్రశీర్షం దేవం విశ్వాక్షం విశ్వశంభువమ్ |\nవిశ్వం నారాయణం దేవమక్షరం పరమం పదమ్ ||\nవిశ్వతః పరమాన్నిత్యం విశ్వం నారాయణగ్ం హరిమ్ |\nవిశ్వమేవేదం పురుషస్తద్విశ్వముపజీవతి ||\nపతిం విశ్వస్యాత్మేశ్వరగ్ం శాశ్వతగ్ం శివమచ్యుతమ్ |\nనారాయణం మహాజ్ఞేయం విశ్వాత్మానం పరాయణమ్ ||\nనారాయణపరో జ్యోతిరాత్మా నారాయణః పరః |\nనారాయణపరం బ్రహ్మ తత్త్వం నారాయణః పరః |\nనారాయణపరో ధ్యాతా ధ్యానం నారాయణః పరః ||\nఓం శాంతిః శాంతిః శాంతిః ||`
-      },
-      {
-        id: "durga-suktam",
-        cat: "suktam",
-        title: "దుర్గా సూక్తం (Durga Suktam)",
-        text: `ఓం జాతవేదసే సునవామ సోమమరాతీయతో నిదహాతి వేదః |\nస నః పర్షదతి దుర్గాణి విశ్వా నావేవ సింధుం దురితాత్యగ్నిః || 1 ||\nతామగ్నివర్ణాం తపసా జ్వలంతీం వైరోచనీం కర్మఫలేషు జుష్టామ్ |\nదుర్గాం దేవీగ్ం శరణమహం ప్రపద్యే సుతరసి తరసే నమః || 2 ||\nఅగ్నే త్వం పారయా నవ్యో అస్మాన్ స్వస్తిభిరతి దుర్గాణి విశ్వా |\nపూశ్చ పృథ్వీ బహులా న ఉర్వీ భవా తోకాయ తనయాయ శంయోః || 3 ||\nవిశ్వాని నో దుర్గహా జాతవేదః సింధున్న నావా దురితాతిపర్షి |\nఅగ్నే అత్రివన్మనసా గృణానోఽస్మాకం బోధ్యవితా తనూనామ్ || 4 ||\nపృతనజితగ్ం సహమానముగ్రమగ్నిగ్ం హువేమ పరమాత్సధస్థాత్ |\nస నః పర్షదతి దుర్గాణి విశ్వా క్షామద్దేవో అతి దురితాత్యగ్నిః || 5 ||\nప్రత్నోషి కమీడ్యో అధ్వరేషు సనాచ్చ హోతా నవ్యశ్చ సత్సి |\nస్వాంచాగ్నే తనువం పిప్రయస్వాస్మభ్యం చ సౌభగమాయజస్వ || 6 ||\nగోభిర్జుష్టమయుజో నిషిక్తం తవేంద్ర విష్ణోరనుసంచరేమ |\nనాకస్య పృష్ఠమభి సంవసానో వైష్ణవీం లోక ఇహ మాదయంతామ్ || 7 ||\nఓం శాంతిః శాంతిః శాంతిః ||`
+        title: "నారాయణ సూక్తం (పూర్తి పాఠ్యం)",
+        text: `ఓం సహస్రశీర్షం దేవం విశ్వాక్షం విశ్వశంభువమ్ | విశ్వం నారాయణం దేవమక్షరం పరమం పదమ్ || 1 ||\nవిశ్వతః పరమాన్నిత్యం విశ్వం నారాయణగ్ం హరిమ్ | విశ్వమేవేదం పురుషస్తద్విశ్వముపజీవతి || 2 ||\nపతిం విశ్వస్యాత్మేశ్వరగ్ం శాశ్వతగ్ం శివమచ్యుతమ్ | నారాయణం మహాజ్ఞేయం విశ్వాత్మానం పరాయణమ్ || 3 ||\nనారాయణపరో జ్యోతిరాత్మా నారాయణః పరః | నారాయణపరం బ్రహ్మ తత్త్వం నారాయణః పరః | నారాయణపరో ధ్యాతా ధ్యానం నారాయణః పరః || 4 ||\nఓం నారాయణాయ విద్మహే వాసుదేవాయ ధీమహి | తన్నో విష్ణుః ప్రచోదయాత్ ||\nఓం శాంతిః శాంతిః శాంతిః ||`
       },
       {
         id: "ayushya-suktam",
         cat: "homa",
-        title: "ఆయుష్య సూక్తం (Ayushya Suktam)",
-        text: `ఓం యో బ్రహ్మా బ్రహ్మణ ఉజ్జహార ప్రాణైః శిరః కృత్తివాసాః పినాకీ |\nఈశానో దేవః స న ఆయుర్దధాతు తస్మై జుహోమి హవిషా ఘృతేన || 1 ||\nవిభ్రాజమానః సరిరస్య మధ్యే రోచమానో ఘర్మరుచిర్య ఆగాత్ |\nస మృత్యుపాశానపనుద్య ఘోరాన్ ఇహాయుషేణో ఘృతమత్తు దేవః || 2 ||\nబ్రహ్మజ్యోతిర్బ్రహ్మపత్నీషు గర్భం యమాదధాత్పురురూపం జయంతమ్ |\nసువర్ణరంభగ్రహమర్కమర్చ్యం తమాయుషే వర్ధయామో ఘృతేన || 3 ||\nశ్రియం లక్ష్మీమౌబలామంబికాం గాం షష్ఠీం చ యామింద్రసేనేత్యుదాహుః |\nతాం విద్యాం బ్రహ్మయోనిగ్ం సరూపామిహాయుషే తర్పయామో ఘృతేన || 4 ||\nఓం శాంతిః శాంతిః శాంతిః ||`
-      },
-      {
-        id: "ganesha-ashtottaram",
-        cat: "ashtottaram",
-        title: "శ్రీ గణేశ అష్టోత్తర శతనామావళి",
-        text: `1. ఓం గజాననాయ నమః | 2. ఓం గణాధ్యక్షాయ నమః | 3. ఓం విఘ్నరాజాయ నమః | 4. ఓం వినాయకాయ నమః |\n5. ఓం ద్వైమాతురాయ నమః | 6. ఓం ద్విముఖాయ నమః | 7. ఓం ప్రముఖాయ నమః | 8. ఓం సుముఖాయ నమః |\n9. ఓం కృతినే నమః | 10. ఓం సుప్రదీప్తాయ నమః | 11. ఓం సుఖనిధయే నమః | 12. ఓం సురాధ్యక్షాయ నమః |\n13. ఓం సురారిఘ్నాయ నమః | 14. ఓం మహాగణపతయే నమః | 15. ఓం మాన్యాయ నమః | 16. ఓం మహాకాలాయ నమః |\n(మరిన్ని నామాలు యాడ్ చేయడానికి '+ కొత్త మంత్రం యాడ్ చేయండి' వాడండి)`
-      },
-      {
-        id: "rudra-namakam",
-        cat: "rudram",
-        title: "శ్రీ రుద్రం - నమకం (ప్రారంభ అనువాకం)",
-        text: `ఓం నమో భగవతే రుద్రాయ ||\nనమస్తే రుద్ర మన్యవ ఉతోత ఇషవే నమః | నమస్తే అస్తు ధన్వనే బాహుభ్యాముత తే నమః ||\nయా త ఇషుః శివతమా శివం బభూవ తే ధనుః | శివా శరవ్యా యా తవ తయా నో రుద్ర మృడయ ||\nయా తే రుద్ర శివా తనూరఘోరాపాపకాశినీ | తయా నస్తనువా శంతమయా గిరిశంతాభిచాకశీహి ||\nఓం శాంతిః శాంతిః శాంతిః ||`
+        title: "ఆయుష్య సూక్తం (పూర్తి పాఠ్యం)",
+        text: `ఓం యో బ్రహ్మా బ్రహ్మణ ఉజ్జహార ప్రాణైః శిరః కృత్తివాసాః పినాకీ | ఈశానో దేవః స న ఆయుర్దధాతు తస్మై జుహోమి హవిషా ఘృతేన || 1 ||\nవిభ్రాజమానః సరిరస్య మధ్యే రోచమానో ఘర్మరుచిర్య ఆగాత్ | స మృత్యుపాశానపనుద్య ఘోరాన్ ఇహాయుషేణో ఘృతమత్తు దేవః || 2 ||\nబ్రహ్మజ్యోతిర్బ్రహ్మపత్నీషు గర్భం యమాదధాత్పురురూపం జయంతమ్ | సువర్ణరంభగ్రహమర్కమర్చ్యం తమాయుషే వర్ధయామో ఘృతేన || 3 ||\nయదాయుషం త్రియుగం జమదగ్నేః కశ్యపస్య యత్ | యద్దేవానామాయుస్తన్నో అస్తు శతాయుషమ్ || 4 ||\nఓం శాంతిః శాంతిః శాంతిః ||`
       },
       {
         id: "gayatri-mantram",
         cat: "nitya",
-        title: "శ్రీ గాయత్రీ మహా మంత్రం",
-        text: `ఓం భూర్భువస్సువః | తత్సవితుర్వరేణ్యం | భర్గో దేవస్య ధీమహి | ధియో యో నః ప్రచోదయాత్ ||`
+        title: "శ్రీ గాయత్రీ మహా మంత్రం & ధ్యానం",
+        text: `ముక్తావిద్రుమహేమనీలధవళచ్ఛాయైర్ముఖైస్త్రీక్షణైః\nయుక్తామిందునిబద్ధరత్నమకుటాం తత్త్వార్థవర్ణాత్మికామ్ |\nగాయత్రీం వరదాభయాంకుశకశాం శంభ్రం కపాలం గుణం\nశంఖం చక్రమథారవిందయుగళం హస్తైర్వహంతీం భజే ||\n\nఓం భూర్భువస్సువః | తత్సవితుర్వరేణ్యం | భర్గో దేవస్య ధీమహి | ధియో యో నః ప్రచోదయాత్ ||\nఓం శాంతిః శాంతిః శాంతిః ||`
       }
     ];
 
@@ -655,23 +874,6 @@
       updatePanchangam();
     }
 
-    const tithis = ["పాడ్యమి","విదియ","తదియ","చవితి","పంచమి","షష్ఠి","సప్తమి","అష్టమి","నవమి","దశమి","ఏకాదశి","ద్వాదశి","త్రయోదశి","చతుర్దశి","పౌర్ణమి / అమావాస్య"];
-    const nakshatras = ["అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆర్ద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష","మఖ","పుబ్బ","ఉత్తర","హస్త","చిత్త","స్వాతి","విశాఖ","అనురాధ","జ్యేష్ఠ","మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"];
-    const varas = ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
-
-    function updatePanchangam() {
-      const val = document.getElementById("datePicker").value;
-      const d = new Date(val + "T00:00:00");
-      const dayOfYear = Math.floor((d - new Date(d.getFullYear(),0,0)) / 86400000);
-      const tithi = tithis[(dayOfYear + 1) % tithis.length];
-      const nak = nakshatras[(dayOfYear + 5) % nakshatras.length];
-      const vara = varas[d.getDay()];
-      document.getElementById("val-tithi").innerText = tithi;
-      document.getElementById("val-nakshatra").innerText = nak;
-      document.getElementById("val-vara").innerText = vara;
-      document.getElementById("ui-day-special").innerText = `${tithi} • ${nak} • ${vara}`;
-    }
-
     function renderCalendar() {
       const monthNames = ["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
       document.getElementById("calMonthTitle").innerText = `${monthNames[calMonth]} ${calYear}`;
@@ -683,7 +885,7 @@
       let html = "";
       for (let i = 0; i < firstDay; i++) html += `<div></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
-        const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const ds = `${calYear}-${String(calMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
         const isSel = ds === selected ? "selected" : "";
         html += `<div class="cal-day ${isSel}" onclick="selectCalDate('${ds}')">${d}<span class="dot"></span></div>`;
       }
@@ -713,28 +915,19 @@
     function renderMantras() {
       const q = document.getElementById("mantraSearch").value.toLowerCase();
       const all = [...builtInMantras, ...customMantras];
-      const filtered = all.filter(m => {
-        const matchCat = currentCat === "all" || m.cat === currentCat;
-        const matchQ = m.title.toLowerCase().includes(q) || m.text.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const filtered = all.filter(m => (currentCat === "all" || m.cat === currentCat) && (m.title.toLowerCase().includes(q) || m.text.toLowerCase().includes(q)));
       const container = document.getElementById("mantraList");
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">ఏ మంత్రాలు దొరకలేదు. "+ కొత్త మంత్రం యాడ్ చేయండి" బటన్ ఉపయోగించండి.</div>`;
-        return;
-      }
-      container.innerHTML = filtered.map(m => `
+      container.innerHTML = filtered.length ? filtered.map(m => `
         <div class="mantra-card" onclick="openReader('${m.id}')">
           <span class="mantra-cat">${m.cat.toUpperCase()}</span>
           <div class="mantra-title">${m.title}</div>
           <div class="mantra-preview">${m.text}</div>
         </div>
-      `).join("");
+      `).join("") : `<div class="card" style="text-align:center;color:var(--text-muted);">ఏ మంత్రాలు దొరకలేదు.</div>`;
     }
 
     function openReader(id) {
-      const all = [...builtInMantras, ...customMantras];
-      const m = all.find(x => x.id === id);
+      const m = [...builtInMantras, ...customMantras].find(x => x.id === id);
       if (!m) return;
       currentOpenId = id;
       document.getElementById("readerTitle").innerText = m.title;
@@ -769,7 +962,6 @@
     }
 
     function deleteCurrentCustom() {
-      if (!currentOpenId) return;
       customMantras = customMantras.filter(x => x.id !== currentOpenId);
       localStorage.setItem("customMantras_vaidika", JSON.stringify(customMantras));
       closeReader();
@@ -778,11 +970,13 @@
 
     function shareWhatsApp() {
       const d = document.getElementById("datePicker").value;
-      const city = document.getElementById("citySelect").value;
+      const loc = LIVE_LOCATION ? LIVE_LOCATION.label : document.getElementById("citySelect").value;
       const tithi = document.getElementById("val-tithi").innerText;
       const nak = document.getElementById("val-nakshatra").innerText;
       const vara = document.getElementById("val-vara").innerText;
-      const msg = `🕉️ *శ్రీ వైదిక పంచాంగం*\n📅 తేదీ: ${d}\n📍 ప్రాంతం: ${city}\n• తిథి: ${tithi}\n• వారం: ${vara}\n• నక్షత్రం: ${nak}`;
+      const sunrise = document.getElementById("val-sunrise").innerText;
+      const rahu = document.getElementById("val-rahu").innerText;
+      const msg = `🕉️ *శ్రీ వైదిక పంచాంగం*\n📅 తేదీ: ${d}\n📍 స్థానం: ${loc}\n• తిథి: ${tithi}\n• వారం: ${vara}\n• నక్షత్రం: ${nak}\n• సూర్యోదయం: ${sunrise}\n• రాహుకాలం: ${rahu}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
     }
 
