@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>శ్రీ వైదిక పంచాంగం & పౌరోహిత్యం | Sri Vaidika Panchangam</title>
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -28,7 +29,7 @@
       font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Poppins', sans-serif;
       background-color: var(--bg-cream);
       color: var(--text-main);
-      padding-bottom: 86px;
+      padding-bottom: 88px;
       line-height: 1.6;
     }
     .app-header {
@@ -42,7 +43,7 @@
       border-bottom: 2px solid var(--gold);
     }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .app-title { font-size: 1.08rem; font-weight: 700; color: var(--gold-light); display: flex; align-items: center; gap: 6px; }
+    .app-title { font-size: 1.06rem; font-weight: 700; color: var(--gold-light); display: flex; align-items: center; gap: 6px; }
     .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .lang-select, .install-btn {
       background: rgba(255,255,255,0.16); color: #FFF8E7; border: 1px solid var(--gold);
@@ -92,8 +93,8 @@
       border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; font-weight: 600;
       font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
     }
-    .btn-whatsapp { background: #1F7A3E; color: #fff; border: none; }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; width: auto; }
+    .btn-share-all { background: #2B4C7E; color: #FFFFFF; border: 1px solid var(--gold); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; width: auto; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .btn-row .btn-primary { flex: 1; min-width: 150px; }
 
@@ -155,6 +156,7 @@
     <div class="header-top">
       <div class="app-title">🕉️ <span id="ui-app-title">శ్రీ వైదిక పంచాంగం & పౌరోహిత్యం</span></div>
       <div class="header-actions">
+        <button type="button" class="btn-share-all install-btn" onclick="shareAppLink()">📤 యాప్ షేర్</button>
         <button type="button" class="install-btn" onclick="triggerInstall()">📲 App Install</button>
         <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
           <option value="te">తెలుగు</option>
@@ -244,7 +246,7 @@
         <div id="sankalpaOutput" class="sankalpa-box"></div>
         <div class="btn-row">
           <button class="btn-primary btn-sm" onclick="copyText(document.getElementById('sankalpaOutput').innerText)">📋 సంకల్పం Copy</button>
-          <button class="btn-primary btn-whatsapp btn-sm" onclick="shareWhatsApp()">📲 WhatsApp పంచాంగం</button>
+          <button class="btn-primary btn-share-all btn-sm" onclick="sharePanchangamAll()">📤 అన్ని యాప్స్‌కి పంచాంగం షేర్</button>
         </div>
       </div>
     </section>
@@ -293,7 +295,7 @@
         <div id="samagriList"></div>
         <div class="btn-row">
           <button class="btn-primary btn-sm" onclick="copySamagri()">📋 లిస్ట్ Copy</button>
-          <button class="btn-primary btn-whatsapp btn-sm" onclick="shareSamagriWhatsApp()">📲 WhatsApp లిస్ట్</button>
+          <button class="btn-primary btn-share-all btn-sm" onclick="shareSamagriAll()">📤 అన్ని యాప్స్‌కి లిస్ట్ షేర్</button>
         </div>
       </div>
     </section>
@@ -310,7 +312,7 @@
         <div id="jatakaOutput" class="sankalpa-box"></div>
         <div class="btn-row">
           <button class="btn-primary btn-sm" onclick="copyText(document.getElementById('jatakaOutput').innerText)">📋 ఫలితం Copy</button>
-          <button class="btn-primary btn-whatsapp btn-sm" onclick="shareJatakaWhatsApp()">📲 WhatsApp జాతకం</button>
+          <button class="btn-primary btn-share-all btn-sm" onclick="shareJatakaAll()">📤 అన్ని యాప్స్‌కి జాతకం షేర్</button>
         </div>
       </div>
 
@@ -334,6 +336,7 @@
         <button class="btn-primary btn-sm" onclick="adjustFont(-2)">A-</button>
         <button class="btn-primary btn-sm" onclick="adjustFont(2)">A+</button>
         <button class="btn-primary btn-sm" onclick="copyText(document.getElementById('readerBody').innerText)">📋 Copy</button>
+        <button class="btn-primary btn-share-all btn-sm" onclick="shareCurrentMantra()">📤 షేర్</button>
         <button id="deleteCustomBtn" class="btn-primary btn-sm" style="background:var(--accent-red); display:none;" onclick="deleteCurrentCustom()">🗑 Delete</button>
       </div>
       <div id="readerBody" class="modal-body" style="font-size:16px;"></div>
@@ -374,14 +377,23 @@
   </nav>
 
   <script>
+    const APP_URL = "https://maheshsharmaa1990smk-code.github.io/Sri-vaidika-panchangam-/";
+
+    // పాత Service Worker / Cache లను తొలగించి తాజా పేజీని నిర్ధారించేందుకు
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
+      }).catch(() => {});
+    }
+    if ("caches" in window) {
+      caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+    }
+
     let deferredInstallPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; });
     async function triggerInstall() {
       if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
       else { alert("బ్రౌజర్ మెనూ (⋮ లేదా Share) లో 'Add to Home screen / Install app' నొక్కి యాప్‌గా ఇన్‌స్టాల్ చేసుకోండి."); }
-    }
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.update())).catch(() => {});
     }
 
     const i18n = {
@@ -526,10 +538,6 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
       document.getElementById("samagriList").innerHTML = s.items.map(i => `<label class="check-item"><input type="checkbox" /> ${i}</label>`).join("");
     }
     function copySamagri() { copyText(SAMAGRI_DATA[currentSamagriKey].items.map((x,i)=>`${i+1}. ${x}`).join("\n")); }
-    function shareSamagriWhatsApp() {
-      const s = SAMAGRI_DATA[currentSamagriKey];
-      window.open("https://wa.me/?text=" + encodeURIComponent(`*${s.title}*\n` + s.items.map(x=>`• ${x}`).join("\n")), "_blank");
-    }
 
     const builtInMantras = [
       { id:"rig-veda", cat:"vedas", title:"ఋగ్వేద మంత్రం (అగ్నిమీళే పురోహితం)", text:"ఓం అగ్నిమీళే పురోహితం యజ్ఞస్య దేవమృత్విజమ్ | హోతారం రత్నధాతమమ్ ||\nఓం శాంతిః శాంతిః శాంతిః ||" },
@@ -605,13 +613,64 @@ ${loc} ప్రదేశే, ${gotra}, ${name} అహం ${karma} కరిష�
       document.getElementById("jatakaOutput").innerText = `జన్మ వివరాలు: ${document.getElementById("birthDate").value} (${document.getElementById("birthTime").value}) • రాశి: ${RASHI_NAMES[rIdx]} • నక్షత్రం: ${NAKSHATRA_NAMES[nIdx]}\nగోచార చంద్ర స్థానం: ${diffRashi}వ స్థానంలో (${CURRENT_ASTRO.moonRashi}) • తారాబలం: ${tara}వ తార\nపరిశీలన: ${phala}`;
     }
 
-    function copyText(txt) { navigator.clipboard.writeText(txt); alert("కాపీ చేయబడింది!"); }
-    function shareWhatsApp() {
-      const loc = LIVE_LOCATION ? LIVE_LOCATION.label : document.getElementById("citySelect").value;
-      const msg = `🕉️ *శ్రీ వైదిక పంచాంగం*\n📅 ${document.getElementById("datePicker").value}\n📍 ${loc}\n• తిథి: ${document.getElementById("val-tithi").innerText}\n• నక్షత్రం: ${document.getElementById("val-nakshatra").innerText}\n• రాహుకాలం: ${document.getElementById("val-rahu").innerText}\n\n${document.getElementById("sankalpaOutput").innerText}`;
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    // అన్ని యాప్స్‌కి (WhatsApp, Telegram, SMS, Email, Notes, Drive మొదలైనవి) షేర్ చేసే ఫంక్షన్
+    async function shareUniversal(title, text, url = "") {
+      if (navigator.share) {
+        try {
+          const payload = url ? { title, text, url } : { title, text };
+          await navigator.share(payload);
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const combined = [title ? `*${title}*` : "", text, url].filter(Boolean).join("\n\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(combined);
+        alert("కాపీ అయింది! ఇప్పుడు మీకు నచ్చిన యాప్ (WhatsApp, Telegram, Email, Messages మొదలైనవి) లో పేస్ట్ చేయండి.");
+      } else {
+        prompt("దీనిని కాపీ చేసి షేర్ చేయండి:", combined);
+      }
     }
-    function shareJatakaWhatsApp() { window.open("https://wa.me/?text=" + encodeURIComponent("🔮 *జాతక పరిశీలన*\n" + document.getElementById("jatakaOutput").innerText), "_blank"); }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+      }
+      alert("కాపీ చేయబడింది!");
+    }
+
+    function shareAppLink() {
+      shareUniversal("శ్రీ వైదిక పంచాంగం & పౌరోహిత్యం", "పంచాంగం, 4 వేదాలు, హోమాలు, సూక్తాలు, అష్టోత్తరాలు, సామాగ్రి, జాతకం — అన్నీ ఒకే చోట:", APP_URL);
+    }
+
+    function sharePanchangamAll() {
+      const loc = LIVE_LOCATION ? LIVE_LOCATION.label : document.getElementById("citySelect").value;
+      const msg =
+`📅 ${document.getElementById("datePicker").value}
+📍 ${loc}
+• తిథి: ${document.getElementById("val-tithi").innerText}
+• నక్షత్రం: ${document.getElementById("val-nakshatra").innerText}
+• రాహుకాలం: ${document.getElementById("val-rahu").innerText}
+
+${document.getElementById("sankalpaOutput").innerText}`;
+      shareUniversal("🕉️ శ్రీ వైదిక పంచాంగం", msg, APP_URL);
+    }
+
+    function shareSamagriAll() {
+      const s = SAMAGRI_DATA[currentSamagriKey];
+      shareUniversal(s.title, s.items.map(x => `• ${x}`).join("\n"), APP_URL);
+    }
+
+    function shareJatakaAll() {
+      shareUniversal("🔮 జాతక పరిశీలన", document.getElementById("jatakaOutput").innerText, APP_URL);
+    }
+
+    function shareCurrentMantra() {
+      const title = document.getElementById("readerTitle").innerText;
+      const body = document.getElementById("readerBody").innerText;
+      shareUniversal(title, body, APP_URL);
+    }
 
     initJatakaSelects(); setSamagri("nitya", document.querySelector("#samagriPills .pill")); updatePanchangam(); renderMantras();
   </script>
