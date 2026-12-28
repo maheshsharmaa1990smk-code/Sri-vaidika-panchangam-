@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ప్రజ్ఞానం - సంపూర్ణ పంచాంగం & ఆధ్యాత్మిక యాప్</title>
+  <title>ప్రజ్ఞానం - సంపూర్ణ పంచాంగం</title>
   <style>
     :root {
       --primary: #d84315;
@@ -14,14 +14,13 @@
       --text: #3e2723;
       --text-muted: #6d4c41;
       --border: #ffe0b2;
-      --accent: #f57c00;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 70px;
+      padding-bottom: 80px;
     }
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -36,9 +35,9 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
     header .title-wrap { display: flex; align-items: center; gap: 10px; }
-    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header h1 { font-size: 1.2rem; font-weight: 700; }
     .back-btn {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.25);
       border: none;
       color: #fff;
       padding: 6px 12px;
@@ -48,7 +47,7 @@
       display: none;
     }
     .loc-btn {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.25);
       border: none;
       color: #fff;
       padding: 6px 10px;
@@ -67,14 +66,14 @@
       cursor: pointer;
     }
     .banner-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .banner-top h2 { font-size: 1.2rem; }
+    .banner-top h2 { font-size: 1.15rem; }
     .banner-top span { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; font-size: 0.82rem; }
-    .banner-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.92rem; margin-top: 8px; color: #fff3e0; }
-    .banner-row div { background: rgba(0,0,0,0.12); padding: 5px 10px; border-radius: 8px; }
+    .banner-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; margin-top: 10px; color: #fff3e0; }
+    .banner-row div { background: rgba(0,0,0,0.15); padding: 5px 10px; border-radius: 8px; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
       gap: 10px;
     }
     .card {
@@ -85,21 +84,18 @@
       text-align: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 108px;
+      min-height: 105px;
     }
-    .card:active { transform: scale(0.96); }
-    .card:hover { box-shadow: 0 4px 12px rgba(216,67,21,0.18); border-color: var(--primary-light); }
-    .card .icon { font-size: 1.9rem; margin-bottom: 8px; }
-    .card .label { font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
+    .card:active { transform: scale(0.96); background: #fff3e0; }
+    .card .icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .card .label { font-size: 0.84rem; font-weight: 600; line-height: 1.25; }
 
-    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view { display: none; }
     .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .panel {
       background: var(--card-bg);
@@ -109,8 +105,8 @@
       margin-bottom: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     }
-    .panel h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .kv-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    .panel h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.08rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .kv-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
     .kv-table tr { border-bottom: 1px solid #fff3e0; }
     .kv-table td { padding: 9px 6px; }
     .kv-table td:first-child { font-weight: 600; color: var(--text-muted); width: 42%; }
@@ -125,7 +121,7 @@
       color: var(--primary);
       padding: 6px 14px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -154,8 +150,8 @@
     }
     .btn.secondary { background: #ffe0b2; color: var(--primary-dark); }
     .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
+    .form-group input, .form-group select {
       width: 100%;
       padding: 9px 10px;
       border: 1px solid #ffcc80;
@@ -168,18 +164,12 @@
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
     .cal-head { font-weight: 700; padding: 6px 0; color: var(--primary-dark); }
-    .cal-cell {
-      padding: 8px 2px;
-      border-radius: 8px;
-      border: 1px solid #ffe0b2;
-      background: #fff;
-      min-height: 48px;
-    }
-    .cal-cell.today { background: #ff7043; color: #fff; font-weight: 700; border-color: var(--primary-dark); }
-    .cal-cell .tithi { font-size: 0.65rem; display: block; margin-top: 2px; opacity: 0.85; }
+    .cal-cell { padding: 8px 2px; border-radius: 8px; border: 1px solid #ffe0b2; background: #fff; min-height: 46px; }
+    .cal-cell.today { background: #ff7043; color: #fff; font-weight: 700; }
+    .cal-cell .tithi { font-size: 0.65rem; display: block; margin-top: 2px; }
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -202,7 +192,7 @@
       cursor: pointer;
     }
     .bottom-nav button.active { color: var(--primary); font-weight: 700; }
-    .bottom-nav .nav-ico { font-size: 1.25rem; }
+    .bottom-nav .nav-ico { font-size: 1.2rem; }
     .toast {
       position: fixed;
       bottom: 75px;
@@ -229,13 +219,14 @@
   </header>
 
   <div class="container">
+    <!-- HOME VIEW -->
     <div id="view-home" class="view active">
       <div class="banner" onclick="openView('day_panchangam')">
         <div class="banner-top">
           <h2>నేటి పంచాంగం</h2>
           <span id="bannerDate">డిసెంబర్ 28, 2026</span>
         </div>
-        <div id="bannerSummary">తిథి: శుక్ల పంచమి • నక్షత్రం: రోహిణి • వార: సోమవారం</div>
+        <div>తిథి: శుక్ల పంచమి • నక్షత్రం: రోహిణి • వార: సోమవారం</div>
         <div class="banner-row">
           <div>రాహుకాలం: <strong id="bRahu">07:30 - 09:00</strong></div>
           <div>గుళిక: <strong>01:30 - 03:00</strong></div>
@@ -244,10 +235,10 @@
           <div>సూర్యాస్తమయం: <strong>05:38 PM</strong></div>
         </div>
       </div>
-
       <div class="grid" id="dashboardGrid"></div>
     </div>
 
+    <!-- 1. DAY PANCHANGAM -->
     <div id="view-day_panchangam" class="view">
       <div class="panel">
         <h3>నేటి పూర్తి పంచాంగం</h3>
@@ -271,6 +262,7 @@
       </div>
     </div>
 
+    <!-- 2. MONTH PANCHANGAM -->
     <div id="view-month_panchangam" class="view">
       <div class="panel">
         <h3>మాస పంచాంగం (డిసెంబర్ 2026)</h3>
@@ -278,6 +270,7 @@
       </div>
     </div>
 
+    <!-- 3. FESTIVALS -->
     <div id="view-festivals" class="view">
       <div class="panel">
         <h3>రాబోయే పండుగలు & వ్రతాలు</h3>
@@ -285,29 +278,22 @@
       </div>
     </div>
 
+    <!-- 4. SANKALPAM -->
     <div id="view-sankalpam" class="view">
       <div class="panel">
         <h3>నిత్య సంకల్పం</h3>
-        <div class="form-group">
-          <label>మీ గోత్రం:</label>
-          <input type="text" id="gotram" placeholder="ఉదా: భారద్వాజ" oninput="renderSankalpam()" />
-        </div>
-        <div class="form-group">
-          <label>మీ పేరు:</label>
-          <input type="text" id="userName" placeholder="ఉదా: మహేష్ శర్మ" oninput="renderSankalpam()" />
-        </div>
-        <div class="form-group">
-          <label>మీ నక్షత్రం / రాశి:</label>
-          <input type="text" id="userNakshatra" placeholder="ఉదా: రోహిణి / వృషభం" oninput="renderSankalpam()" />
-        </div>
+        <div class="form-group"><label>మీ గోత్రం:</label><input type="text" id="gotram" placeholder="ఉదా: భారద్వాజ" oninput="renderSankalpam()" /></div>
+        <div class="form-group"><label>మీ పేరు:</label><input type="text" id="userName" placeholder="ఉదా: మహేష్ శర్మ" oninput="renderSankalpam()" /></div>
+        <div class="form-group"><label>మీ నక్షత్రం / రాశి:</label><input type="text" id="userNakshatra" placeholder="ఉదా: రోహిణి / వృషభం" oninput="renderSankalpam()" /></div>
         <div id="sankalpamText" style="background:#fff3e0; padding:14px; border-radius:10px; line-height:1.7; font-size:0.95rem; border-left:4px solid var(--primary);"></div>
         <button class="btn" style="margin-top:10px;" onclick="copySankalpam()">📋 సంకల్పం కాపీ చేయండి</button>
       </div>
     </div>
 
+    <!-- 5. SHUBH MUHURATS -->
     <div id="view-muhurats" class="view">
       <div class="panel">
-        <h3>శుభ ముహూర్తాలు (చోఘడియా & హోరలు)</h3>
+        <h3>శుభ ముహూర్తాలు</h3>
         <div class="chips">
           <button class="chip active" onclick="switchMuhuratTab('choghadiya', this)">చోఘడియా</button>
           <button class="chip" onclick="switchMuhuratTab('hora', this)">గ్రహ హోరలు</button>
@@ -317,29 +303,26 @@
       </div>
     </div>
 
+    <!-- 6. LAGNAM -->
     <div id="view-lagnam" class="view">
       <div class="panel">
-        <h3>నేటి లగ్న పట్టిక (24 గంటలు)</h3>
+        <h3>నేటి లగ్న పట్టిక</h3>
         <table class="kv-table" id="lagnamTable"></table>
       </div>
     </div>
 
+    <!-- 7. HOROSCOPE -->
     <div id="view-horoscope" class="view">
       <div class="panel">
         <h3>జాతకం & వధూవర పొంతన</h3>
-        <div class="form-group">
-          <label>వధువు నక్షత్రం:</label>
-          <select id="brideStar"></select>
-        </div>
-        <div class="form-group">
-          <label>వరుడి నక్షత్రం:</label>
-          <select id="groomStar"></select>
-        </div>
-        <button class="btn" onclick="checkMatching()">పొంతన చూడండి (గుణ మేళనం)</button>
+        <div class="form-group"><label>వధువు నక్షత్రం:</label><select id="brideStar"></select></div>
+        <div class="form-group"><label>వరుడి నక్షత్రం:</label><select id="groomStar"></select></div>
+        <button class="btn" onclick="checkMatching()">పొంతన చూడండి</button>
         <div id="matchResult" style="margin-top:12px;"></div>
       </div>
     </div>
 
+    <!-- 8. VEDAS -->
     <div id="view-vedas" class="view">
       <div class="panel">
         <h3>వేదాలు & నిత్య స్తోత్రాలు</h3>
@@ -347,21 +330,24 @@
       </div>
     </div>
 
+    <!-- 9. PRAYOGA BOOKS -->
     <div id="view-prayoga_books" class="view">
       <div class="panel">
-        <h3>వేద ప్రయోగ పుస్తకాలు (PDF Library)</h3>
+        <h3>వేద ప్రయోగ పుస్తకాలు (PDF)</h3>
         <div class="chips" id="langChips"></div>
         <div id="booksList"></div>
       </div>
     </div>
 
+    <!-- 10. ASTROLOGY -->
     <div id="view-astrology" class="view">
       <div class="panel">
-        <h3>జ్యోతిష్య గైడ్ (రాశులు & నక్షత్రాలు)</h3>
+        <h3>జ్యోతిష్య గైడ్ (రాశులు)</h3>
         <table class="kv-table" id="rasiTable"></table>
       </div>
     </div>
 
+    <!-- 11. POOJA SERVICES -->
     <div id="view-pooja_services" class="view">
       <div class="panel">
         <h3>పూజా సేవలు & బుకింగ్</h3>
@@ -382,27 +368,22 @@
       </div>
     </div>
 
+    <!-- 12. STORE -->
     <div id="view-store" class="view">
-      <div class="panel">
-        <h3>ఆధ్యాత్మిక స్టోర్</h3>
-        <div id="storeList"></div>
-      </div>
+      <div class="panel"><h3>ఆధ్యాత్మిక స్టోర్</h3><div id="storeList"></div></div>
     </div>
 
+    <!-- 13. MEDIA -->
     <div id="view-media" class="view">
-      <div class="panel">
-        <h3>మీడియా లైబ్రరీ (ఆడియో / మంత్రాలు)</h3>
-        <div id="mediaList"></div>
-      </div>
+      <div class="panel"><h3>మీడియా లైబ్రరీ</h3><div id="mediaList"></div></div>
     </div>
 
+    <!-- 14. YOUTUBE -->
     <div id="view-youtube" class="view">
-      <div class="panel">
-        <h3>యూట్యూబ్ ప్రవచనాలు & వీడియోలు</h3>
-        <div id="youtubeList"></div>
-      </div>
+      <div class="panel"><h3>యూట్యూబ్ ప్రవచనాలు</h3><div id="youtubeList"></div></div>
     </div>
 
+    <!-- 15. SETTINGS -->
     <div id="view-settings" class="view">
       <div class="panel">
         <h3>సెట్టింగ్స్</h3>
@@ -423,16 +404,15 @@
             <option>పూర్ణిమాంతం (ఉత్తర భారతం)</option>
           </select>
         </div>
-        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:8px;">ఆఫ్‌లైన్ మోడ్: ఎనేబుల్ చేయబడింది (లోకల్ స్టోరేజ్‌లో సేవ్ అవుతుంది).</p>
       </div>
     </div>
   </div>
 
   <div class="bottom-nav">
-    <button class="active" onclick="openView('home')"><span class="nav-ico">🏠</span>హోమ్</button>
-    <button onclick="openView('day_panchangam')"><span class="nav-ico">📅</span>పంచాంగం</button>
-    <button onclick="openView('prayoga_books')"><span class="nav-ico">📚</span>పుస్తకాలు</button>
-    <button onclick="openView('settings')"><span class="nav-ico">⚙️</span>సెట్టింగ్స్</button>
+    <button id="nav-home" class="active" onclick="openView('home')"><span class="nav-ico">🏠</span>హోమ్</button>
+    <button id="nav-day_panchangam" onclick="openView('day_panchangam')"><span class="nav-ico">📅</span>పంచాంగం</button>
+    <button id="nav-prayoga_books" onclick="openView('prayoga_books')"><span class="nav-ico">📚</span>పుస్తకాలు</button>
+    <button id="nav-settings" onclick="openView('settings')"><span class="nav-ico">⚙️</span>సెట్టింగ్స్</button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -471,32 +451,48 @@
 
     function showToast(msg) {
       const t = document.getElementById("toast");
+      if (!t) return;
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 2200);
+      setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
     function openView(id) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + id).classList.add("active");
-      document.getElementById("backBtn").style.display = id === "home" ? "none" : "inline-block";
+      const views = document.querySelectorAll(".view");
+      views.forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + id);
+      if (target) target.classList.add("active");
+
+      const backBtn = document.getElementById("backBtn");
+      if (backBtn) backBtn.style.display = id === "home" ? "none" : "inline-block";
+
       const mod = modules.find(m => m.id === id);
-      document.getElementById("pageTitle").textContent = id === "home" ? "ప్రజ్ఞానం" : (mod ? mod.title : "ప్రజ్ఞానం");
+      const titleEl = document.getElementById("pageTitle");
+      if (titleEl) titleEl.textContent = id === "home" ? "ప్రజ్ఞానం" : (mod ? mod.title : "ప్రజ్ఞానం");
+
+      document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+      const navBtn = document.getElementById("nav-" + id);
+      if (navBtn) navBtn.classList.add("active");
+
       window.scrollTo(0, 0);
     }
 
     function initDashboard() {
       const grid = document.getElementById("dashboardGrid");
-      grid.innerHTML = modules.map(m => `
-        <div class="card" onclick="openView('${m.id}')">
+      if (!grid) return;
+      grid.innerHTML = modules.map(m =>
+        `<div class="card" onclick="openView('${m.id}')">
           <div class="icon">${m.icon}</div>
           <div class="label">${m.title}</div>
-        </div>
-      `).join("");
+        </div>`
+      ).join("");
     }
 
     function updateDayPanchangam() {
-      const dt = new Date(document.getElementById("panchangDate").value);
+      const input = document.getElementById("panchangDate");
+      if (!input || !input.value) return;
+      const parts = input.value.split("-");
+      const dt = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
       const dayNames = ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
       const tithis = ["పాడ్యమి","విదియ","తదియ","చవితి","పంచమి","షష్ఠి","సప్తమి","అష్టమి","నవమి","దశమి","ఏకాదశి","ద్వాదశి","త్రయోదశి","చతుర్దశి","పౌర్ణమి"];
       const rahuTimes = ["04:30 PM - 06:00 PM","07:30 AM - 09:00 AM","03:00 PM - 04:30 PM","12:00 PM - 01:30 PM","01:30 PM - 03:00 PM","10:30 AM - 12:00 PM","09:00 AM - 10:30 AM"];
@@ -509,20 +505,20 @@
         <tr><td>యోగం</td><td>సిద్ధ యోగం</td></tr>
         <tr><td>కరణం</td><td>బవ కరణం</td></tr>
         <tr><td>సూర్యోదయం / అస్తమయం</td><td>06:28 AM / 05:38 PM</td></tr>
-        <tr><td>చంద్ర రాశి</td><td>వృషభం</td></tr>
-      `;
+        <tr><td>చంద్ర రాశి</td><td>వృషభం</td></tr>`;
       document.getElementById("tblRahu").textContent = rahuTimes[d];
       document.getElementById("bRahu").textContent = rahuTimes[d];
     }
 
     function initMonthCalendar() {
       const grid = document.getElementById("monthGrid");
+      if (!grid) return;
       const heads = ["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"];
       let html = heads.map(h => `<div class="cal-head">${h}</div>`).join("");
       for (let e = 0; e < 2; e++) html += `<div></div>`;
       for (let day = 1; day <= 31; day++) {
         const cls = day === 28 ? "cal-cell today" : "cal-cell";
-        html += `<div class="${cls}">${day}<span class="tithi">తిథి ${(day%15)+1}</span></div>`;
+        html += `<div class="${cls}">${day}<span class="tithi">తిథి ${(day % 15) + 1}</span></div>`;
       }
       grid.innerHTML = html;
     }
@@ -538,8 +534,7 @@
         <div class="list-item">
           <div><strong>${f.name}</strong><div style="font-size:0.84rem;color:var(--text-muted)">${f.date}</div></div>
           <span class="badge">వ్రతం</span>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
 
     function renderSankalpam() {
@@ -551,27 +546,29 @@
     }
 
     function copySankalpam() {
-      navigator.clipboard?.writeText(document.getElementById("sankalpamText").innerText);
-      showToast("సంకల్పం కాపీ అయింది!");
+      const text = document.getElementById("sankalpamText").innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast("సంకల్పం కాపీ అయింది!"));
+      } else {
+        showToast("కాపీ చేయడం సపోర్ట్ లేదు");
+      }
     }
 
     function switchMuhuratTab(type, btn) {
       document.querySelectorAll("#view-muhurats .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
       const box = document.getElementById("muhuratContent");
       if (type === "choghadiya") {
         box.innerHTML = `<table class="kv-table">
           <tr><td>06:30 - 08:00</td><td><span class="badge good">అమృతం</span></td></tr>
           <tr><td>08:00 - 09:30</td><td><span class="badge bad">కాల</span></td></tr>
           <tr><td>09:30 - 11:00</td><td><span class="badge good">శుభం</span></td></tr>
-          <tr><td>11:00 - 12:30</td><td><span class="badge">చర</span></td></tr>
-        </table>`;
+          <tr><td>11:00 - 12:30</td><td><span class="badge">చర</span></td></tr></table>`;
       } else if (type === "hora") {
         box.innerHTML = `<table class="kv-table">
           <tr><td>06:30 - 07:30</td><td>చంద్ర హోర (శుభం)</td></tr>
           <tr><td>07:30 - 08:30</td><td>శని హోర (సామాన్యం)</td></tr>
-          <tr><td>08:30 - 09:30</td><td>గురు హోర (అత్యుత్తమం)</td></tr>
-        </table>`;
+          <tr><td>08:30 - 09:30</td><td>గురు హోర (అత్యుత్తమం)</td></tr></table>`;
       } else {
         box.innerHTML = `<p style="padding:10px; background:#c8e6c9; border-radius:8px; color:#1b5e20;"><strong>నేడు పంచక రహిత శుభ సమయం:</strong> ఉదయం 09:15 నుండి 11:40 వరకు.</p>`;
       }
@@ -596,43 +593,39 @@
     }
 
     function checkMatching() {
-      const b = parseInt(document.getElementById("brideStar").value);
-      const g = parseInt(document.getElementById("groomStar").value);
+      const b = parseInt(document.getElementById("brideStar").value) || 0;
+      const g = parseInt(document.getElementById("groomStar").value) || 0;
       const score = 18 + ((b + g * 3) % 18);
       document.getElementById("matchResult").innerHTML = `
         <div class="list-item">
           <div><strong>గుణ మేళనం స్కోర్: ${score} / 36</strong>
-          <div style="font-size:0.86rem;color:var(--text-muted)">${score >= 24 ? "అత్యుత్తమ పొంతన" : "మధ్యమ పొంతన (పండితులను సంప్రదించండి)"}</div></div>
+          <div style="font-size:0.86rem;color:var(--text-muted)">${score >= 24 ? "అత్యుత్తమ పొంతన" : "మధ్యమ పొంతన"}</div></div>
           <span class="badge ${score >= 24 ? 'good' : ''}">${score >= 24 ? 'శుభం' : 'సామాన్యం'}</span>
         </div>`;
     }
 
-    function initBooks(filter = "అన్నీ") {
+    function initBooks(filter) {
+      const f = filter || "అన్నీ";
       document.getElementById("langChips").innerHTML = langs.map(l =>
-        `<button class="chip ${l === filter ? 'active' : ''}" onclick="initBooks('${l}')">${l}</button>`
+        `<button class="chip ${l === f ? 'active' : ''}" onclick="initBooks('${l}')">${l}</button>`
       ).join("");
-      const filtered = filter === "అన్నీ" ? books : books.filter(b => b.lang === filter);
+      const filtered = f === "అన్నీ" ? books : books.filter(b => b.lang === f);
       document.getElementById("booksList").innerHTML = filtered.map(b => `
         <div class="list-item">
           <div><strong>${b.title}</strong><div style="font-size:0.82rem;color:var(--text-muted)">${b.lang} • ${b.size}</div></div>
           <button class="btn secondary" onclick="showToast('${b.title} ఓపెన్ అవుతోంది...')">చదవండి</button>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
 
     function initExtras() {
       document.getElementById("rasiTable").innerHTML = rasis.map((r, i) => `<tr><td>${i+1}. ${r.split(' ')[0]}</td><td>${r.split(' ')[1] || ''}</td></tr>`).join("");
-      document.getElementById("stotrasList").innerHTML = [
-        "శ్రీ గణేశ పంచరత్నం", "శ్రీ లలితా సహస్రనామం", "శ్రీ విష్ణు సహస్రనామం", "ఆదిత్య హృదయం", "హనుమాన్ చాలీసా"
-      ].map(s => `<div class="list-item"><strong>${s}</strong><button class="btn secondary" onclick="showToast('${s} తెరుస్తోంది...')">ఓపెన్</button></div>`).join("");
-      document.getElementById("storeList").innerHTML = [
-        { name: "పంచలోహ దీపం", price: "₹450" },
-        { name: "ఇత్తడి గంట", price: "₹280" },
-        { name: "రుద్రాక్ష మాల", price: "₹350" }
-      ].map(p => `<div class="list-item"><div><strong>${p.name}</strong><div>${p.price}</div></div><button class="btn" onclick="showToast('కార్ట్‌లో యాడ్ అయింది')">ఆర్డర్</button></div>`).join("");
-      document.getElementById("mediaList").innerHTML = ["గాయత్రీ మంత్రం (108 సార్లు)", "మహా మృత్యుంజయ మంత్రం", "వెంకటేశ్వర సుప్రభాతం"]
+      document.getElementById("stotrasList").innerHTML = ["శ్రీ గణేశ పంచరత్నం","శ్రీ లలితా సహస్రనామం","శ్రీ విష్ణు సహస్రనామం","ఆదిత్య హృదయం","హనుమాన్ చాలీసా"]
+        .map(s => `<div class="list-item"><strong>${s}</strong><button class="btn secondary" onclick="showToast('${s} తెరుస్తోంది...')">ఓపెన్</button></div>`).join("");
+      document.getElementById("storeList").innerHTML = [{name:"పంచలోహ దీపం",price:"₹450"},{name:"ఇత్తడి గంట",price:"₹280"},{name:"రుద్రాక్ష మాల",price:"₹350"}]
+        .map(p => `<div class="list-item"><div><strong>${p.name}</strong><div>${p.price}</div></div><button class="btn" onclick="showToast('కార్ట్‌లో యాడ్ అయింది')">ఆర్డర్</button></div>`).join("");
+      document.getElementById("mediaList").innerHTML = ["గాయత్రీ మంత్రం (108 సార్లు)","మహా మృత్యుంజయ మంత్రం","వెంకటేశ్వర సుప్రభాతం"]
         .map(m => `<div class="list-item"><strong>🎧 ${m}</strong><button class="btn secondary" onclick="showToast('ప్లే అవుతోంది...')">ప్లే</button></div>`).join("");
-      document.getElementById("youtubeList").innerHTML = ["నిత్య పంచాంగ విశ్లేషణ", "శని దోష నివారణ", "వాస్తు సూచనలు"]
+      document.getElementById("youtubeList").innerHTML = ["నిత్య పంచాంగ విశ్లేషణ","శని దోష నివారణ","వాస్తు సూచనలు"]
         .map(v => `<div class="list-item"><strong>▶️ ${v}</strong><button class="btn secondary" onclick="showToast('వీడియో ఓపెన్ అవుతోంది...')">చూడండి</button></div>`).join("");
     }
 
@@ -648,16 +641,18 @@
       showToast("ప్రాంతం " + loc + " కు మార్చబడింది");
     }
 
-    initDashboard();
-    updateDayPanchangam();
-    initMonthCalendar();
-    initFestivals();
-    renderSankalpam();
-    switchMuhuratTab('choghadiya', document.querySelector("#view-muhurats .chip"));
-    initLagnam();
-    initHoroscope();
-    initBooks();
-    initExtras();
+    document.addEventListener("DOMContentLoaded", function() {
+      initDashboard();
+      updateDayPanchangam();
+      initMonthCalendar();
+      initFestivals();
+      renderSankalpam();
+      switchMuhuratTab("choghadiya", document.querySelector("#view-muhurats .chip"));
+      initLagnam();
+      initHoroscope();
+      initBooks("అన్నీ");
+      initExtras();
+    });
   </script>
 </body>
 </html>
