@@ -445,4 +445,11 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("dashboardGrid").innerHTML = MODULES.map(m => `<div class="card" onclick="openView('${m.id}')"><div class="icon">${m.icon}</div><div class="label">${m.title}</div></div>`).join("");
       const heads = ["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"];
-      document.getElementById("monthGrid").innerHTML = heads.map(h => `<div class="cal-head">${h}</div>`).join("") + "<div></div><div></div>" + Array.from({ length: 31 }, (_, i) => `<div class="cal-cell ${i + 1 === 28 ? "today" : ""}">${i + 1}<span class="tithi">తిథి ${(i % 15)
+  async function fetchExactPanchang(dateStr, lat, lon, tz) {
+  const url = `https://మీ-api-url/panchang?date=${dateStr}&lat=${lat}&lon=${lon}&tz=${encodeURIComponent(tz)}`;
+  const res = await fetch(url, {
+    headers: { "Authorization": "Bearer మీ_API_KEY" }
+  });
+  return await res.json();
+}
+    document.getElementById("monthGrid").innerHTML = heads.map(h => `<div class="cal-head">${h}</div>`).join("") + "<div></div><div></div>" + Array.from({ length: 31 }, (_, i) => `<div class="cal-cell ${i + 1 === 28 ? "today" : ""}">${i + 1}<span class="tithi">తిథి ${(i % 15)
