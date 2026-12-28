@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>శ్రీ వైదిక పంచాంగం - గ్లోబల్ పంచాంగం</title>
+  <title>శ్రీ వైదిక పంచాంగం - సంపూర్ణ గ్లోబల్ పంచాంగం</title>
   <style>
     :root {
       --primary: #d84315;
@@ -47,6 +47,9 @@
       font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .back-btn { display: none; border-radius: 8px; }
     .container { max-width: 960px; margin: 0 auto; padding: 12px; }
@@ -88,18 +91,36 @@
     .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; background: #ffe0b2; color: var(--primary-dark); }
     .badge.good { background: #c8e6c9; color: #1b5e20; }
     .badge.bad { background: #ffcdd2; color: #b71c1c; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
-    .form-group input {
-      width: 100%; padding: 9px 10px; border: 1px solid #ffcc80; border-radius: 8px; font-size: 0.94rem; background: #fff;
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      border: 1px solid var(--primary); background: #fff; color: var(--primary);
+      padding: 6px 14px; border-radius: 20px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; }
+    .list-item {
+      padding: 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+      background: #fffdf7; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .btn { background: var(--primary); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; margin-right: 6px; margin-top: 4px; }
     .btn.secondary { background: #ffe0b2; color: var(--primary-dark); }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 9px 10px; border: 1px solid #ffcc80; border-radius: 8px; font-size: 0.94rem; background: #fff;
+    }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 0.8rem; }
+    .cal-head { font-weight: 700; padding: 6px 0; color: var(--primary-dark); }
+    .cal-cell { padding: 8px 2px; border-radius: 8px; border: 1px solid #ffe0b2; background: #fff; min-height: 46px; }
+    .cal-cell.today { background: #ff7043; color: #fff; font-weight: 700; }
+    .cal-cell .tithi { font-size: 0.65rem; display: block; margin-top: 2px; }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
       display: flex; justify-content: space-around; padding: 8px 0; z-index: 100;
     }
-    .bottom-nav button { background: none; border: none; color: var(--text-muted); font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+    .bottom-nav button {
+      background: none; border: none; color: var(--text-muted); font-size: 0.78rem;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+    }
     .bottom-nav button.active { color: var(--primary); font-weight: 700; }
     .toast {
       position: fixed; bottom: 75px; left: 50%; transform: translateX(-50%); background: #3e2723;
@@ -115,7 +136,7 @@
       <h1 id="pageTitle">శ్రీ వైదిక పంచాంగం</h1>
     </div>
     <div class="header-actions">
-      <button class="gps-btn" onclick="activateGPS()">🛰️ ప్రస్తుత ప్రదేశం</button>
+      <button class="gps-btn" onclick="activateGPS()">🛰️ GPS</button>
       <button class="loc-btn" onclick="openView('settings')" id="headerLoc">📍 GPS కోసం క్లిక్ చేయండి</button>
     </div>
   </header>
@@ -161,13 +182,89 @@
       </div>
     </div>
 
+    <div id="view-month_panchangam" class="view">
+      <div class="panel"><h3>మాస పంచాంగం</h3><div class="calendar-grid" id="monthGrid"></div></div>
+    </div>
+
+    <div id="view-festivals" class="view">
+      <div class="panel"><h3>రాబోయే పండుగలు & వ్రతాలు</h3><div id="festivalsList"></div></div>
+    </div>
+
+    <div id="view-sankalpam" class="view">
+      <div class="panel">
+        <h3>నిత్య సంకల్పం</h3>
+        <div class="form-group"><label>మీ గోత్రం:</label><input type="text" id="gotram" oninput="renderSankalpam()" /></div>
+        <div class="form-group"><label>మీ పేరు:</label><input type="text" id="userName" oninput="renderSankalpam()" /></div>
+        <div class="form-group"><label>మీ నక్షత్రం / రాశి:</label><input type="text" id="userNakshatra" oninput="renderSankalpam()" /></div>
+        <div id="sankalpamText" style="background:#fff3e0; padding:14px; border-radius:10px; line-height:1.7;"></div>
+        <button class="btn" onclick="copySankalpam()">📋 కాపీ చేయండి</button>
+      </div>
+    </div>
+
+    <div id="view-muhurats" class="view">
+      <div class="panel">
+        <h3>శుభ ముహూర్తాలు</h3>
+        <div class="chips">
+          <button class="chip active" onclick="switchMuhuratTab('choghadiya', this)">చోఘడియా</button>
+          <button class="chip" onclick="switchMuhuratTab('hora', this)">గ్రహ హోరలు</button>
+          <button class="chip" onclick="switchMuhuratTab('panchaka', this)">పంచక రహితం</button>
+        </div>
+        <div id="muhuratContent"></div>
+      </div>
+    </div>
+
+    <div id="view-lagnam" class="view">
+      <div class="panel"><h3>నేటి లగ్న పట్టిక</h3><table class="kv-table" id="lagnamTable"></table></div>
+    </div>
+
+    <div id="view-horoscope" class="view">
+      <div class="panel">
+        <h3>జాతకం & వధూవర పొంతన</h3>
+        <div class="form-group"><label>వధువు నక్షత్రం:</label><select id="brideStar"></select></div>
+        <div class="form-group"><label>వరుడి నక్షత్రం:</label><select id="groomStar"></select></div>
+        <button class="btn" onclick="checkMatching()">పొంతన చూడండి</button>
+        <div id="matchResult" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div id="view-vedas" class="view">
+      <div class="panel"><h3>వేదాలు & నిత్య స్తోత్రాలు</h3><div id="stotrasList"></div></div>
+    </div>
+
+    <div id="view-prayoga_books" class="view">
+      <div class="panel">
+        <h3>వేద ప్రయోగ పుస్తకాలు (PDF)</h3>
+        <div class="chips" id="langChips"></div>
+        <div id="booksList"></div>
+      </div>
+    </div>
+
+    <div id="view-astrology" class="view">
+      <div class="panel"><h3>జ్యోతిష్య గైడ్ (రాశులు)</h3><table class="kv-table" id="rasiTable"></table></div>
+    </div>
+
+    <div id="view-pooja_services" class="view">
+      <div class="panel">
+        <h3>పూజా సేవలు & బుకింగ్</h3>
+        <div class="form-group"><label>పేరు:</label><input type="text" id="poojaName" /></div>
+        <div class="form-group"><label>ఫోన్ నంబర్:</label><input type="tel" id="poojaPhone" /></div>
+        <div class="form-group"><label>పూజ రకం:</label><select id="poojaType"><option>సత్యనారాయణ వ్రతం</option><option>గృహప్రవేశం</option><option>గణపతి హోమం</option><option>రుద్రాభిషేకం</option></select></div>
+        <div class="form-group"><label>తేదీ:</label><input type="date" id="poojaDate" /></div>
+        <button class="btn" onclick="submitPooja()">పూజ బుక్ చేయండి</button>
+      </div>
+    </div>
+
+    <div id="view-store" class="view"><div class="panel"><h3>ఆధ్యాత్మిక స్టోర్</h3><div id="storeList"></div></div></div>
+    <div id="view-media" class="view"><div class="panel"><h3>మీడియా లైబ్రరీ</h3><div id="mediaList"></div></div></div>
+    <div id="view-youtube" class="view"><div class="panel"><h3>యూట్యూబ్ ప్రవచనాలు</h3><div id="youtubeList"></div></div></div>
+
     <div id="view-settings" class="view">
       <div class="panel">
         <h3>గ్లోబల్ GPS & టైమ్‌జోన్</h3>
         <button class="btn" onclick="activateGPS()">🛰️ ప్రస్తుత ప్రదేశం (GPS) తీసుకోండి</button>
         <button class="btn secondary" onclick="resetToDeviceTimezone()">🌐 డివైస్ టైమ్‌జోన్ వాడండి</button>
         <div class="form-group" style="margin-top:12px;">
-          <label>IANA Timezone (అవసరమైతే మాన్యువల్‌గా మార్చండి, ఉదా: Asia/Tokyo):</label>
+          <label>IANA Timezone (అవసరమైతే మార్చండి):</label>
           <input type="text" id="customTzInput" placeholder="ఉదా: Africa/Blantyre లేదా Asia/Kolkata" />
         </div>
         <button class="btn secondary" onclick="applyCustomTimezone()">టైమ్‌జోన్ అప్లై చేయండి</button>
@@ -179,6 +276,7 @@
   <div class="bottom-nav">
     <button id="nav-home" class="active" onclick="openView('home')"><span>🏠</span>హోమ్</button>
     <button id="nav-day_panchangam" onclick="openView('day_panchangam')"><span>📅</span>పంచాంగం</button>
+    <button id="nav-prayoga_books" onclick="openView('prayoga_books')"><span>📚</span>పుస్తకాలు</button>
     <button id="nav-settings" onclick="openView('settings')"><span>⚙️</span>సెట్టింగ్స్</button>
   </div>
 
@@ -186,148 +284,108 @@
 
   <script>
     const APP_NAME = "శ్రీ వైదిక పంచాంగం";
-    const TITHIS = [
-      "శుక్ల పాడ్యమి","శుక్ల విదియ","శుక్ల తదియ","శుక్ల చవితి","శుక్ల పంచమి","శుక్ల షష్ఠి","శుక్ల సప్తమి",
-      "శుక్ల అష్టమి","శుక్ల నవమి","శుక్ల దశమి","శుక్ల ఏకాదశి","శుక్ల ద్వాదశి","శుక్ల త్రయోదశి","శుక్ల చతుర్దశి","పౌర్ణమి",
-      "కృష్ణ పాడ్యమి","కృష్ణ విదియ","కృష్ణ తదియ","కృష్ణ చవితి","కృష్ణ పంచమి","కృష్ణ షష్ఠి","కృష్ణ సప్తమి",
-      "కృష్ణ అష్టమి","కృష్ణ నవమి","కృష్ణ దశమి","కృష్ణ ఏకాదశి","కృష్ణ ద్వాదశి","కృష్ణ త్రయోదశి","కృష్ణ చతుర్దశి","అమావాస్య"
+    const MODULES = [
+      { id: "day_panchangam", title: "నేటి పంచాంగం", icon: "📅" },
+      { id: "month_panchangam", title: "మాస పంచాంగం", icon: "🗓️" },
+      { id: "festivals", title: "పండుగలు", icon: "🪔" },
+      { id: "sankalpam", title: "సంకల్పం", icon: "🙏" },
+      { id: "muhurats", title: "శుభ ముహూర్తాలు", icon: "⏳" },
+      { id: "lagnam", title: "లగ్న పట్టిక", icon: "🧭" },
+      { id: "horoscope", title: "జాతకం & పొంతన", icon: "✨" },
+      { id: "vedas", title: "వేదాలు & స్తోత్రాలు", icon: "📜" },
+      { id: "prayoga_books", title: "ప్రయోగ పుస్తకాలు", icon: "📕" },
+      { id: "astrology", title: "జ్యోతిష్యం", icon: "🌟" },
+      { id: "pooja_services", title: "పూజా సేవలు", icon: "🛕" },
+      { id: "store", title: "స్టోర్", icon: "🛒" },
+      { id: "media", title: "మీడియా లైబ్రరీ", icon: "🎧" },
+      { id: "youtube", title: "యూట్యూబ్", icon: "▶️" },
+      { id: "settings", title: "సెట్టింగ్స్", icon: "⚙️" }
     ];
-    const NAKSHATRAS = [
-      "అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆర్ద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష",
-      "మఘ","పుబ్బ","ఉత్తర","హస్త","చిత్త","స్వాతి","విశాఖ","అనూరాధ","జ్యేష్ఠ",
-      "మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"
-    ];
-    const YOGAS = [
-      "విష్కంభ","ప్రీతి","ఆయుష్మాన్","సౌభాగ్య","శోభన","అతిగండ","సుకర్మ","ధృతి","శూల","గండ",
-      "వృద్ధి","ధ్రువ","వ్యాఘాత","హర్షణ","వజ్ర","సిద్ధి","వ్యతీపాత","వరీయాన్","పరిఘ","శివ",
-      "సిద్ధ","సాధ్య","శుభ","శుక్ల","బ్రహ్మ","ఐంద్ర","వైధృతి"
-    ];
+    const TITHIS = ["శుక్ల పాడ్యమి","శుక్ల విదియ","శుక్ల తదియ","శుక్ల చవితి","శుక్ల పంచమి","శుక్ల షష్ఠి","శుక్ల సప్తమి","శుక్ల అష్టమి","శుక్ల నవమి","శుక్ల దశమి","శుక్ల ఏకాదశి","శుక్ల ద్వాదశి","శుక్ల త్రయోదశి","శుక్ల చతుర్దశి","పౌర్ణమి","కృష్ణ పాడ్యమి","కృష్ణ విదియ","కృష్ణ తదియ","కృష్ణ చవితి","కృష్ణ పంచమి","కృష్ణ షష్ఠి","కృష్ణ సప్తమి","కృష్ణ అష్టమి","కృష్ణ నవమి","కృష్ణ దశమి","కృష్ణ ఏకాదశి","కృష్ణ ద్వాదశి","కృష్ణ త్రయోదశి","కృష్ణ చతుర్దశి","అమావాస్య"];
+    const NAKSHATRAS = ["అశ్విని","భరణి","కృత్తిక","రోహిణి","మృగశిర","ఆర్ద్ర","పునర్వసు","పుష్యమి","ఆశ్లేష","మఘ","పుబ్బ","ఉత్తర","హస్త","చిత్త","స్వాతి","విశాఖ","అనూరాధ","జ్యేష్ఠ","మూల","పూర్వాషాఢ","ఉత్తరాషాఢ","శ్రవణం","ధనిష్ఠ","శతభిషం","పూర్వాభాద్ర","ఉత్తరాభాద్ర","రేవతి"];
+    const YOGAS = ["విష్కంభ","ప్రీతి","ఆయుష్మాన్","సౌభాగ్య","శోభన","అతిగండ","సుకర్మ","ధృతి","శూల","గండ","వృద్ధి","ధ్రువ","వ్యాఘాత","హర్షణ","వజ్ర","సిద్ధి","వ్యతీపాత","వరీయాన్","పరిఘ","శివ","సిద్ధ","సాధ్య","శుభ","శుక్ల","బ్రహ్మ","ఐంద్ర","వైధృతి"];
     const KARANAS = ["బవ","బాలవ","కౌలవ","తైతుల","గర","వణిజ","విష్టి (భద్ర)"];
     const DAYS_TE = ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
-    const RAHU_BY_DAY = [
-      "04:30 PM - 06:00 PM","07:30 AM - 09:00 AM","03:00 PM - 04:30 PM",
-      "12:00 PM - 01:30 PM","01:30 PM - 03:00 PM","10:30 AM - 12:00 PM","09:00 AM - 10:30 AM"
+    const RAHU_BY_DAY = ["04:30 PM - 06:00 PM","07:30 AM - 09:00 AM","03:00 PM - 04:30 PM","12:00 PM - 01:30 PM","01:30 PM - 03:00 PM","10:30 AM - 12:00 PM","09:00 AM - 10:30 AM"];
+    const BOOKS = [
+      { title: "నిత్య పూజా విధానం", lang: "తెలుగు", size: "1.2 MB" },
+      { title: "శ్రీ సత్యనారాయణ వ్రత కల్పం", lang: "తెలుగు", size: "2.4 MB" },
+      { title: "గణపతి హోమ ప్రయోగః", lang: "సంస్కృతం", size: "1.8 MB" },
+      { title: "Daily Sandhyavandanam", lang: "English", size: "1.1 MB" },
+      { title: "సత్యనారాయణ పూజా విధాన", lang: "ಕನ್ನಡ", size: "2.0 MB" },
+      { title: "నిత్య కర్మ విధి", lang: "தமிழ்", size: "1.5 MB" }
     ];
+    const LANGS = ["అన్నీ", "తెలుగు", "సంస్కృతం", "English", "ಕನ್ನಡ", "தமிழ்"];
 
     let state = {
       placeName: "డివైస్ లొకేషన్",
-      lat: 0,
-      lon: 0,
-      hasGPS: false,
+      lat: 0, lon: 0, hasGPS: false,
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"
     };
 
-    function showToast(msg) {
+    const showToast = (msg) => {
       const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2500);
-    }
+      t.textContent = msg; t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2400);
+    };
 
-    function isValidTimeZone(tz) {
-      try {
-        Intl.DateTimeFormat("en-US", { timeZone: tz });
-        return true;
-      } catch {
-        return false;
-      }
-    }
+    const isValidTimeZone = (tz) => {
+      try { Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch { return false; }
+    };
 
     function getTzOffsetHours(dateObj, timeZone) {
       const parts = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "longOffset" }).formatToParts(dateObj);
       const raw = parts.find(p => p.type === "timeZoneName")?.value || "GMT+00:00";
       const m = raw.match(/GMT([+-])(\d{2}):(\d{2})/);
       if (!m) return 0;
-      const sign = m[1] === "-" ? -1 : 1;
-      return sign * (parseInt(m[2], 10) + parseInt(m[3], 10) / 60);
+      return (m[1] === "-" ? -1 : 1) * (parseInt(m[2], 10) + parseInt(m[3], 10) / 60);
     }
 
     function calcSunTimes(year, month, day, lat, lon, tzOffsetHours) {
       const rad = Math.PI / 180, deg = 180 / Math.PI;
-      const N1 = Math.floor(275 * month / 9);
-      const N2 = Math.floor((month + 9) / 12);
-      const N3 = (1 + Math.floor((year - 4 * Math.floor(year / 4) + 2) / 3));
-      const N = N1 - (N2 * N3) + day - 30;
+      const N = Math.floor(275 * month / 9) - Math.floor((month + 9) / 12) * (1 + Math.floor((year - 4 * Math.floor(year / 4) + 2) / 3)) + day - 30;
       const event = (isRise) => {
-        const lngHour = lon / 15;
-        const t = N + ((isRise ? 6 : 18) - lngHour) / 24;
-        const M = (0.9856 * t) - 3.289;
-        let L = (M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634) % 360;
-        if (L < 0) L += 360;
-        let RA = (deg * Math.atan(0.91764 * Math.tan(L * rad))) % 360;
-        if (RA < 0) RA += 360;
+        const lngHour = lon / 15, t = N + ((isRise ? 6 : 18) - lngHour) / 24, M = 0.9856 * t - 3.289;
+        let L = (M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634) % 360; if (L < 0) L += 360;
+        let RA = (deg * Math.atan(0.91764 * Math.tan(L * rad))) % 360; if (RA < 0) RA += 360;
         RA = (RA + (Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90)) / 15;
-        const sinDec = 0.39782 * Math.sin(L * rad);
-        const cosDec = Math.cos(Math.asin(sinDec));
+        const sinDec = 0.39782 * Math.sin(L * rad), cosDec = Math.cos(Math.asin(sinDec));
         const cosH = (Math.cos(90.833 * rad) - sinDec * Math.sin(lat * rad)) / (cosDec * Math.cos(lat * rad));
         if (cosH > 1 || cosH < -1) return "--:--";
-        const H = (isRise ? 360 - deg * Math.acos(cosH) : deg * Math.acos(cosH)) / 15;
-        const T = H + RA - 0.06571 * t - 6.622;
-        let UT = (T - lngHour) % 24; if (UT < 0) UT += 24;
-        let localT = (UT + tzOffsetHours) % 24; if (localT < 0) localT += 24;
-        const hh = Math.floor(localT);
-        const mm = Math.round((localT - hh) * 60);
-        const fh = mm === 60 ? (hh + 1) % 24 : hh;
-        const fm = mm === 60 ? 0 : mm;
+        const T = ((isRise ? 360 - deg * Math.acos(cosH) : deg * Math.acos(cosH)) / 15) + RA - 0.06571 * t - 6.622;
+        let localT = ((T - lngHour) % 24 + tzOffsetHours) % 24; if (localT < 0) localT += 24;
+        const hh = Math.floor(localT), mm = Math.round((localT - hh) * 60);
+        const fh = mm === 60 ? (hh + 1) % 24 : hh, fm = mm === 60 ? 0 : mm;
         return `${String(fh % 12 || 12).padStart(2, "0")}:${String(fm).padStart(2, "0")} ${fh >= 12 ? "PM" : "AM"}`;
       };
       return { sunrise: event(true), sunset: event(false) };
     }
 
-    // Approximate astronomical Tithi, Nakshatra, Yoga, Karana from Julian Day
     function calcPanchangElements(year, month, day, tzOffsetHours) {
-      const a = Math.floor((14 - month) / 12);
-      const y = year + 4800 - a;
-      const m = month + 12 * a - 3;
-      const jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045 - (tzOffsetHours / 24);
+      const a = Math.floor((14 - month) / 12), y = year + 4800 - a, m = month + 12 * a - 3;
+      const jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045 - tzOffsetHours / 24;
       const d = jd - 2451545.0;
-      const sunLon = (280.460 + 0.9856474 * d) % 360;
-      const moonLon = (218.316 + 13.176396 * d) % 360;
-      const s = sunLon < 0 ? sunLon + 360 : sunLon;
-      const l = moonLon < 0 ? moonLon + 360 : moonLon;
+      const s = ((280.460 + 0.9856474 * d) % 360 + 360) % 360;
+      const l = ((218.316 + 13.176396 * d) % 360 + 360) % 360;
       const diff = (l - s + 360) % 360;
-      const tithiIdx = Math.floor(diff / 12) % 30;
-      const nakIdx = Math.floor(l / (360 / 27)) % 27;
-      const yogaIdx = Math.floor((s + l) / (360 / 27)) % 27;
-      const karanaIdx = Math.floor(diff / 6) % 7;
       return {
-        tithi: TITHIS[tithiIdx],
-        nakshatra: NAKSHATRAS[nakIdx],
-        yoga: YOGAS[yogaIdx],
-        karana: KARANAS[karanaIdx]
+        tithi: TITHIS[Math.floor(diff / 12) % 30],
+        nakshatra: NAKSHATRAS[Math.floor(l / (360 / 27)) % 27],
+        yoga: YOGAS[Math.floor((s + l) / (360 / 27)) % 27],
+        karana: KARANAS[Math.floor(diff / 6) % 7]
       };
     }
 
     function updateClock() {
-      const now = new Date();
-      const tz = state.timeZone;
-      document.getElementById("liveClock").textContent = new Intl.DateTimeFormat("te-IN", {
-        timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
-      }).format(now);
-      document.getElementById("bannerDate").textContent = new Intl.DateTimeFormat("te-IN", {
-        timeZone: tz, day: "2-digit", month: "long", year: "numeric"
-      }).format(now);
+      const now = new Date(), tz = state.timeZone;
+      document.getElementById("liveClock").textContent = new Intl.DateTimeFormat("te-IN", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(now);
+      document.getElementById("bannerDate").textContent = new Intl.DateTimeFormat("te-IN", { timeZone: tz, day: "2-digit", month: "long", year: "numeric" }).format(now);
       document.getElementById("bTz").textContent = tz;
       document.getElementById("bLoc").textContent = state.placeName;
-      document.getElementById("headerLoc").textContent = `📍 ${state.placeName}`;
-    }
-
-    function updatePanchangam() {
-      const input = document.getElementById("panchangDate");
-      if (!input.value) input.value = new Date().toISOString().split("T")[0];
-      const [y, m, d] = input.value.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
-      const offset = getTzOffsetHours(dt, state.timeZone);
-      const sun = state.hasGPS ? calcSunTimes(y, m, d, state.lat, state.lon, offset) : { sunrise: "GPS అవసరం", sunset: "GPS అవసరం" };
-      const p = calcPanchangElements(y, m, d, offset);
-      const dow = dt.getDay();
-      const rahu = RAHU_BY_DAY[dow];
-
-      document.getElementById("bannerTithi").textContent = `తిథి: ${p.tithi} • నక్షత్రం: ${p.nakshatra} • వార: ${DAYS_TE[dow]}`;
+      document.getElementById("headerLoc").textContent = `📍 ${state.placeName}`; }  function updatePanchangam() { const input = document.getElementById("panchangDate"); if (!input.value) input.value = new Date().toISOString().split("T")[0]; const [y, m, d] = input.value.split("-").map(Number); const dt = new Date(y, m - 1, d), offset = getTzOffsetHours(dt, state.timeZone); const sun = state.hasGPS ? calcSunTimes(y, m, d, state.lat, state.lon, offset) : { sunrise: "GPS అవసరం", sunset: "GPS అవసరం" }; const p = calcPanchangElements(y, m, d, offset), dow = dt.getDay(), rahu = RAHU_BY_DAY[dow]; document.getElementById("bannerTithi").textContent = `తిథి: ${p.tithi} • నక్షత్రం: ${p.nakshatra} • వార: ${DAYS_TE[dow]}`;
       document.getElementById("bRahu").textContent = rahu;
       document.getElementById("bSunrise").textContent = sun.sunrise;
       document.getElementById("bSunset").textContent = sun.sunset;
-
       document.getElementById("dayPanchangTable").innerHTML = `
         <tr><td>వారం</td><td>${DAYS_TE[dow]}</td></tr>
         <tr><td>తిథి</td><td>${p.tithi}</td></tr>
@@ -336,88 +394,55 @@
         <tr><td>కరణం</td><td>${p.karana}</td></tr>
         <tr><td>ప్రదేశం</td><td>${state.placeName}</td></tr>
         <tr><td>టైమ్‌జోన్</td><td>${state.timeZone} (UTC${offset >= 0 ? "+" : ""}${offset})</td></tr>
-        <tr><td>సూర్యోదయం / అస్తమయం</td><td>${sun.sunrise} / ${sun.sunset}</td></tr>
-      `;
-      document.getElementById("tblRahu").textContent = rahu;
-      document.getElementById("tblSun").textContent = `${sun.sunrise} / ${sun.sunset}`;
-      document.getElementById("tblCoords").textContent = state.hasGPS ? `${state.lat.toFixed(4)}, ${state.lon.toFixed(4)}` : "GPS ఇంకా యాక్టివ్ కాలేదు";
-    }
-
-    async function reverseGeocode(lat, lon) {
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`);
-        if (!res.ok) return null;
-        const data = await res.json();
-        const a = data.address || {};
-        return [a.city || a.town || a.village || a.county, a.country].filter(Boolean).join(", ");
-      } catch {
-        return null;
-      }
-    }
-
-    function activateGPS() {
-      const status = document.getElementById("gpsStatus");
-      if (!navigator.geolocation) {
-        status.textContent = "GPS సపోర్ట్ లేదు.";
-        return showToast("GPS సపోర్ట్ లేదు");
-      }
-      status.textContent = "ప్రపంచవ్యాప్త GPS లొకేషన్ తీసుకుంటోంది...";
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        state.lat = pos.coords.latitude;
-        state.lon = pos.coords.longitude;
-        state.hasGPS = true;
-        state.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || state.timeZone;
-        const place = await reverseGeocode(state.lat, state.lon);
-        state.placeName = place || `${state.lat.toFixed(3)}, ${state.lon.toFixed(3)}`;
-        status.textContent = `యాక్టివ్ • ${state.placeName} • TZ: ${state.timeZone} • (${state.lat.toFixed(4)}, ${state.lon.toFixed(4)})`;
-        updateClock();
-        updatePanchangam();
-        showToast("ప్రస్తుత ప్రదేశం & టైమ్‌జోన్ అప్‌డేట్ అయ్యాయి!");
-      }, (err) => {
-        status.textContent = `GPS అనుమతి రాలేదు: ${err.message}`;
-        showToast("దయచేసి GPS అనుమతి ఇవ్వండి");
-      }, { enableHighAccuracy: true, timeout: 12000 });
+        <tr><td>సూర్యోదయం / అస్తమయం</td><td>${sun.sunrise} / ${sun.sunset}</td></tr>`; document.getElementById("tblRahu").textContent = rahu; document.getElementById("tblSun").textContent = `${sun.sunrise} / ${sun.sunset}`; document.getElementById("tblCoords").textContent = state.hasGPS ? `${state.lat.toFixed(4)}, ${state.lon.toFixed(4)}` : "GPS ఇంకా యాక్టివ్ కాలేదు"; }  async function reverseGeocode(lat, lon) { try { const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10`); if (!res.ok) return null; const a = (await res.json()).address \vert{}\vert{} {}; return [a.city \vert{}\vert{} a.town \vert{}\vert{} a.village \vert{}\vert{} a.county, a.country].filter(Boolean).join(", "); } catch { return null; } }  function activateGPS() { const status = document.getElementById("gpsStatus"); if (!navigator.geolocation) return showToast("GPS సపోర్ట్ లేదు"); status.textContent = "GPS లొకేషన్ తీసుకుంటోంది..."; navigator.geolocation.getCurrentPosition(async (pos) => { state.lat = pos.coords.latitude; state.lon = pos.coords.longitude; state.hasGPS = true; state.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone \vert{}\vert{} state.timeZone; const place = await reverseGeocode(state.lat, state.lon); state.placeName = place \vert{}\vert{} `${state.lat.toFixed(3)}, ${state.lon.toFixed(3)}`; status.textContent = `యాక్టివ్ • ${state.placeName} • TZ: ${state.timeZone} • (${state.lat.toFixed(4)}, ${state.lon.toFixed(4)})`; updateClock(); updatePanchangam(); showToast("GPS & పంచాంగం అప్‌డేట్ అయ్యాయి!"); }, (err) => { status.textContent = `GPS లోపం: ${err.message}`; showToast("GPS అనుమతి ఇవ్వండి"); }, { enableHighAccuracy: true, timeout: 12000 });
     }
 
     function resetToDeviceTimezone() {
       state.timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
       document.getElementById("customTzInput").value = state.timeZone;
-      updateClock();
-      updatePanchangam();
-      showToast("డివైస్ టైమ్‌జోన్ సెట్ అయింది");
+      updateClock(); updatePanchangam(); showToast("డివైస్ టైమ్‌జోన్ సెట్ అయింది");
     }
 
     function applyCustomTimezone() {
       const tz = document.getElementById("customTzInput").value.trim();
       if (!isValidTimeZone(tz)) return showToast("సరైన IANA Timezone ఎంటర్ చేయండి");
-      state.timeZone = tz;
-      updateClock();
-      updatePanchangam();
-      showToast(`టైమ్‌జోన్ ${tz} కు మారింది`);
+      state.timeZone = tz; updateClock(); updatePanchangam(); showToast(`టైమ్‌జోన్ ${tz} కు మారింది`); }  function openView(id) { document.querySelectorAll(".view").forEach(v => v.classList.remove("active")); document.getElementById("view-" + id).classList.add("active"); document.getElementById("backBtn").style.display = id === "home" ? "none" : "inline-block"; const mod = MODULES.find(m => m.id === id); document.getElementById("pageTitle").textContent = id === "home" ? APP_NAME : (mod ? mod.title : APP_NAME); document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active")); document.getElementById("nav-" + id)?.classList.add("active"); window.scrollTo(0, 0); }  function renderSankalpam() { const g = document.getElementById("gotram").value \vert{}\vert{} "_______"; const n = document.getElementById("userName").value \vert{}\vert{} "_______"; const s = document.getElementById("userNakshatra").value \vert{}\vert{} "_______"; document.getElementById("sankalpamText").innerHTML = `శుభే శోభనే ముహూర్తే... <strong>${g}</strong> గోత్రోద్భవస్య <strong>${n}</strong> నామధేయస్య, <strong>${s}</strong> నక్షత్ర జాతస్య...`;
     }
 
-    function openView(id) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + id).classList.add("active");
-      document.getElementById("backBtn").style.display = id === "home" ? "none" : "inline-block";
-      document.getElementById("pageTitle").textContent = APP_NAME;
-      document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
-      document.getElementById("nav-" + id)?.classList.add("active");
+    function copySankalpam() {
+      navigator.clipboard?.writeText(document.getElementById("sankalpamText").innerText);
+      showToast("సంకల్పం కాపీ అయింది!");
+    }
+
+    function switchMuhuratTab(type, btn) {
+      document.querySelectorAll("#view-muhurats .chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("muhuratContent").innerHTML = type === "choghadiya"
+        ? `<table class="kv-table"><tr><td>06:30 - 08:00</td><td><span class="badge good">అమృతం</span></td></tr><tr><td>08:00 - 09:30</td><td><span class="badge bad">కాల</span></td></tr><tr><td>09:30 - 11:00</td><td><span class="badge good">శుభం</span></td></tr></table>`
+        : type === "hora"
+          ? `<table class="kv-table"><tr><td>06:30 - 07:30</td><td>చంద్ర హోర</td></tr><tr><td>07:30 - 08:30</td><td>శని హోర</td></tr><tr><td>08:30 - 09:30</td><td>గురు హోర</td></tr></table>`
+          : `<p style="padding:10px;background:#c8e6c9;border-radius:8px;color:#1b5e20;">నేడు పంచక రహిత శుభ సమయం: 09:15 - 11:40.</p>`;
+    }
+
+    function checkMatching() {
+      const b = parseInt(document.getElementById("brideStar").value || 0, 10);
+      const g = parseInt(document.getElementById("groomStar").value || 0, 10);
+      const score = 18 + ((b + g * 3) % 18);
+      document.getElementById("matchResult").innerHTML = `<div class="list-item"><strong>గుణ మేళనం: ${score} / 36</strong><span class="badge good">${score >= 24 ? "శుభం" : "సామాన్యం"}</span></div>`;
+    }
+
+    function initBooks(filter = "అన్నీ") {
+      document.getElementById("langChips").innerHTML = LANGS.map(l => `<button class="chip ${l === filter ? "active" : ""}" onclick="initBooks('${l}')">${l}</button>`).join("");
+      const list = filter === "అన్నీ" ? BOOKS : BOOKS.filter(b => b.lang === filter);
+      document.getElementById("booksList").innerHTML = list.map(b => `<div class="list-item"><div><strong>${b.title}</strong><div style="font-size:0.82rem;color:var(--text-muted)">${b.lang} •${b.size}</div></div><button class="btn secondary" onclick="showToast('${b.title} ఓపెన్ అవుతోంది')">చదవండి</button></div>`).join("");
+    }
+
+    function submitPooja() {
+      if (!document.getElementById("poojaName").value) return showToast("పేరు ఎంటర్ చేయండి");
+      showToast("పూజా బుకింగ్ నమోదైంది!");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const cards = [
-        { id: "day_panchangam", title: "నేటి పంచాంగం", icon: "📅" },
-        { id: "settings", title: "GPS & Timezone", icon: "🛰️" }
-      ];
-      document.getElementById("dashboardGrid").innerHTML = cards.map(m =>
-        `<div class="card" onclick="openView('${m.id}')"><div class="icon">${m.icon}</div><div class="label">${m.title}</div></div>`
-      ).join("");
-      document.getElementById("customTzInput").value = state.timeZone;
-      updateClock();
-      updatePanchangam();
-      setInterval(updateClock, 1000);
-    });
-  </script>
-</body>
-</html>
+      document.getElementById("dashboardGrid").innerHTML = MODULES.map(m => `<div class="card" onclick="openView('${m.id}')"><div class="icon">${m.icon}</div><div class="label">${m.title}</div></div>`).join("");
+      const heads = ["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"];
+      document.getElementById("monthGrid").innerHTML = heads.map(h => `<div class="cal-head">${h}</div>`).join("") + "<div></div><div></div>" + Array.from({ length: 31 }, (_, i) => `<div class="cal-cell ${i + 1 === 28 ? "today" : ""}">${i + 1}<span class="tithi">తిథి ${(i % 15)
