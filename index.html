@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ప్రజ్ఞానం - సంపూర్ణ పంచాంగం</title>
+  <title>శ్రీ వైదిక పంచాంగం - సంపూర్ణ పంచాంగం</title>
   <style>
     :root {
       --primary: #d84315;
@@ -20,41 +20,35 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 80px;
+      padding-bottom: 84px;
     }
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
-    header .title-wrap { display: flex; align-items: center; gap: 10px; }
-    header h1 { font-size: 1.2rem; font-weight: 700; }
-    .back-btn {
-      background: rgba(255,255,255,0.25);
-      border: none;
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: none;
-    }
-    .loc-btn {
-      background: rgba(255,255,255,0.25);
+    header .title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    header h1 { font-size: 1.08rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .back-btn, .loc-btn, .gps-btn {
+      background: rgba(255,255,255,0.22);
       border: none;
       color: #fff;
       padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 0.85rem;
+      border-radius: 16px;
+      font-size: 0.8rem;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .back-btn { display: none; border-radius: 8px; }
     .container { max-width: 960px; margin: 0 auto; padding: 12px; }
     .banner {
       background: linear-gradient(120deg, var(--primary-dark), var(--primary-light));
@@ -65,15 +59,16 @@
       box-shadow: 0 4px 12px rgba(216,67,21,0.25);
       cursor: pointer;
     }
-    .banner-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .banner-top h2 { font-size: 1.15rem; }
-    .banner-top span { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; font-size: 0.82rem; }
-    .banner-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; margin-top: 10px; color: #fff3e0; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; }
+    .banner-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.86rem; margin-top: 10px; color: #fff3e0; }
     .banner-row div { background: rgba(0,0,0,0.15); padding: 5px 10px; border-radius: 8px; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
       gap: 10px;
     }
     .card {
@@ -213,9 +208,12 @@
   <header>
     <div class="title-wrap">
       <button class="back-btn" id="backBtn" onclick="openView('home')">⬅ వెనక్కి</button>
-      <h1 id="pageTitle">ప్రజ్ఞానం</h1>
+      <h1 id="pageTitle">శ్రీ వైదిక పంచాంగం</h1>
     </div>
-    <button class="loc-btn" onclick="openView('settings')" id="headerLoc">📍 విశాఖపట్నం</button>
+    <div class="header-actions">
+      <button class="gps-btn" onclick="activateGPS()">🛰️ GPS</button>
+      <button class="loc-btn" onclick="openView('settings')" id="headerLoc">📍 విశాఖపట్నం</button>
+    </div>
   </header>
 
   <div class="container">
@@ -224,10 +222,15 @@
       <div class="banner" onclick="openView('day_panchangam')">
         <div class="banner-top">
           <h2>నేటి పంచాంగం</h2>
-          <span id="bannerDate">డిసెంబర్ 28, 2026</span>
+          <div class="meta-pills">
+            <span class="pill" id="liveClock">--:--:--</span>
+            <span class="pill" id="bannerDate">డిసెంబర్ 28, 2026</span>
+          </div>
         </div>
-        <div>తిథి: శుక్ల పంచమి • నక్షత్రం: రోహిణి • వార: సోమవారం</div>
+        <div id="bannerTithi">తిథి: శుక్ల పంచమి • నక్షత్రం: రోహిణి • వార: సోమవారం</div>
         <div class="banner-row">
+          <div>టైమ్‌జోన్: <strong id="bTz">Asia/Kolkata</strong></div>
+          <div>GPS: <strong id="bGps">ఆఫ్‌లైన్/మాన్యువల్</strong></div>
           <div>రాహుకాలం: <strong id="bRahu">07:30 - 09:00</strong></div>
           <div>గుళిక: <strong>01:30 - 03:00</strong></div>
           <div>యమగండం: <strong>10:30 - 12:00</strong></div>
@@ -244,7 +247,7 @@
         <h3>నేటి పూర్తి పంచాంగం</h3>
         <div class="form-group">
           <label>తేదీ మార్చండి:</label>
-          <input type="date" id="panchangDate" value="2026-12-28" onchange="updateDayPanchangam()" />
+          <input type="date" id="panchangDate" onchange="updateDayPanchangam()" />
         </div>
         <table class="kv-table" id="dayPanchangTable"></table>
       </div>
@@ -386,7 +389,7 @@
     <!-- 15. SETTINGS -->
     <div id="view-settings" class="view">
       <div class="panel">
-        <h3>సెట్టింగ్స్</h3>
+        <h3>సెట్టింగ్స్ • GPS & Global Time</h3>
         <div class="form-group">
           <label>మీ ప్రాంతం (Location):</label>
           <select id="locSelect" onchange="changeLocation()">
@@ -395,15 +398,22 @@
             <option value="విజయవాడ">విజయవాడ</option>
             <option value="తిరుపతి">తిరుపతి</option>
             <option value="బెంగళూరు">బెంగళూరు</option>
+            <option value="GPS ఆటో లొకేషన్">GPS ఆటో లొకేషన్</option>
           </select>
         </div>
         <div class="form-group">
-          <label>పంచాంగ పద్ధతి:</label>
-          <select>
-            <option>అమాంతం (తెలుగు / కన్నడ)</option>
-            <option>పూర్ణిమాంతం (ఉత్తర భారతం)</option>
+          <label>గ్లోబల్ టైమ్‌జోన్ (Timezone):</label>
+          <select id="tzSelect" onchange="changeTimezone()">
+            <option value="auto">ఆటో (డివైస్ టైమ్‌జోన్)</option>
+            <option value="Asia/Kolkata">భారతదేశం (IST - Asia/Kolkata)</option>
+            <option value="America/New_York">USA East (EST - America/New_York)</option>
+            <option value="Europe/London">UK (GMT - Europe/London)</option>
+            <option value="Asia/Dubai">UAE (GST - Asia/Dubai)</option>
+            <option value="Africa/Blantyre">Malawi (CAT - Africa/Blantyre)</option>
           </select>
         </div>
+        <button class="btn" onclick="activateGPS()">🛰️ GPS యాక్టివేట్ చేయండి</button>
+        <p id="gpsCoords" style="font-size:0.84rem; color:var(--text-muted); margin-top:10px;">GPS స్థితి: ఇంకా యాక్టివేట్ కాలేదు</p>
       </div>
     </div>
   </div>
@@ -418,6 +428,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const APP_NAME = "శ్రీ వైదిక పంచాంగం";
+    let activeTimezone = "auto";
+    let activeLocation = "విశాఖపట్నం";
+
     const modules = [
       { id: "day_panchangam", title: "నేటి పంచాంగం", icon: "📅" },
       { id: "month_panchangam", title: "మాస పంచాంగం", icon: "🗓️" },
@@ -454,32 +468,78 @@
       if (!t) return;
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2200);
+      setTimeout(() => { t.style.display = "none"; }, 2400);
+    }
+
+    function getResolvedTimezone() {
+      if (activeTimezone === "auto") {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+      }
+      return activeTimezone;
+    }
+
+    function updateLiveClock() {
+      const tz = getResolvedTimezone();
+      const now = new Date();
+      try {
+        const timeStr = new Intl.DateTimeFormat("te-IN", {
+          timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+        }).format(now);
+        const dateStr = new Intl.DateTimeFormat("te-IN", {
+          timeZone: tz, day: "2-digit", month: "long", year: "numeric"
+        }).format(now);
+        document.getElementById("liveClock").textContent = timeStr;
+        document.getElementById("bannerDate").textContent = dateStr;
+        document.getElementById("bTz").textContent = tz;
+      } catch (e) {
+        document.getElementById("liveClock").textContent = now.toLocaleTimeString();
+      }
+    }
+
+    function activateGPS() {
+      const statusEl = document.getElementById("gpsCoords");
+      const bannerGps = document.getElementById("bGps");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "GPS స్థితి: ఈ బ్రౌజర్‌లో GPS సపోర్ట్ లేదు";
+        showToast("GPS సపోర్ట్ లేదు");
+        return;
+      }
+      statusEl.textContent = "GPS స్థితి: లొకేషన్ తీసుకుంటోంది...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(4);
+          const lon = pos.coords.longitude.toFixed(4);
+          activeLocation = `GPS (${lat}, ${lon})`;
+          document.getElementById("headerLoc").textContent = `📍 ${lat}, ${lon}`;
+          document.getElementById("locSelect").value = "GPS ఆటో లొకేషన్";
+          bannerGps.textContent = `యాక్టివ్ (${lat}, ${lon})`;
+          statusEl.textContent = `GPS యాక్టివ్ • Lat: ${lat}, Lon: ${lon}`;
+          showToast("GPS లొకేషన్ యాక్టివేట్ అయింది!");
+        },
+        (err) => {
+          bannerGps.textContent = "అనుమతి అవసరం";
+          statusEl.textContent = `GPS స్థితి: అనుమతి రాలేదు (${err.message})`;
+          showToast("దయచేసి GPS/Location అనుమతి ఇవ్వండి");
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
     }
 
     function openView(id) {
-      const views = document.querySelectorAll(".view");
-      views.forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       const target = document.getElementById("view-" + id);
       if (target) target.classList.add("active");
-
-      const backBtn = document.getElementById("backBtn");
-      if (backBtn) backBtn.style.display = id === "home" ? "none" : "inline-block";
-
+      document.getElementById("backBtn").style.display = id === "home" ? "none" : "inline-block";
       const mod = modules.find(m => m.id === id);
-      const titleEl = document.getElementById("pageTitle");
-      if (titleEl) titleEl.textContent = id === "home" ? "ప్రజ్ఞానం" : (mod ? mod.title : "ప్రజ్ఞానం");
-
+      document.getElementById("pageTitle").textContent = id === "home" ? APP_NAME : (mod ? mod.title : APP_NAME);
       document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
       const navBtn = document.getElementById("nav-" + id);
       if (navBtn) navBtn.classList.add("active");
-
       window.scrollTo(0, 0);
     }
 
     function initDashboard() {
       const grid = document.getElementById("dashboardGrid");
-      if (!grid) return;
       grid.innerHTML = modules.map(m =>
         `<div class="card" onclick="openView('${m.id}')">
           <div class="icon">${m.icon}</div>
@@ -490,7 +550,10 @@
 
     function updateDayPanchangam() {
       const input = document.getElementById("panchangDate");
-      if (!input || !input.value) return;
+      if (!input.value) {
+        const today = new Date();
+        input.value = today.toISOString().split("T")[0];
+      }
       const parts = input.value.split("-");
       const dt = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
       const dayNames = ["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
@@ -502,8 +565,8 @@
         <tr><td>వారం</td><td>${dayNames[d]}</td></tr>
         <tr><td>తిథి</td><td>శుక్ల ${tithis[idx % tithis.length]}</td></tr>
         <tr><td>నక్షత్రం</td><td>${nakshatras[idx % nakshatras.length]}</td></tr>
-        <tr><td>యోగం</td><td>సిద్ధ యోగం</td></tr>
-        <tr><td>కరణం</td><td>బవ కరణం</td></tr>
+        <tr><td>ప్రాంతం</td><td>${activeLocation}</td></tr>
+        <tr><td>టైమ్‌జోన్</td><td>${getResolvedTimezone()}</td></tr>
         <tr><td>సూర్యోదయం / అస్తమయం</td><td>06:28 AM / 05:38 PM</td></tr>
         <tr><td>చంద్ర రాశి</td><td>వృషభం</td></tr>`;
       document.getElementById("tblRahu").textContent = rahuTimes[d];
@@ -512,7 +575,6 @@
 
     function initMonthCalendar() {
       const grid = document.getElementById("monthGrid");
-      if (!grid) return;
       const heads = ["ఆది","సోమ","మంగళ","బుధ","గురు","శుక్ర","శని"];
       let html = heads.map(h => `<div class="cal-head">${h}</div>`).join("");
       for (let e = 0; e < 2; e++) html += `<div></div>`;
@@ -547,11 +609,7 @@
 
     function copySankalpam() {
       const text = document.getElementById("sankalpamText").innerText;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => showToast("సంకల్పం కాపీ అయింది!"));
-      } else {
-        showToast("కాపీ చేయడం సపోర్ట్ లేదు");
-      }
+      navigator.clipboard?.writeText(text).then(() => showToast("సంకల్పం కాపీ అయింది!"));
     }
 
     function switchMuhuratTab(type, btn) {
@@ -637,8 +695,21 @@
 
     function changeLocation() {
       const loc = document.getElementById("locSelect").value;
+      if (loc === "GPS ఆటో లొకేషన్") {
+        activateGPS();
+        return;
+      }
+      activeLocation = loc;
       document.getElementById("headerLoc").textContent = "📍 " + loc;
+      updateDayPanchangam();
       showToast("ప్రాంతం " + loc + " కు మార్చబడింది");
+    }
+
+    function changeTimezone() {
+      activeTimezone = document.getElementById("tzSelect").value;
+      updateLiveClock();
+      updateDayPanchangam();
+      showToast("టైమ్‌జోన్ అప్‌డేట్ అయింది!");
     }
 
     document.addEventListener("DOMContentLoaded", function() {
@@ -652,6 +723,8 @@
       initHoroscope();
       initBooks("అన్నీ");
       initExtras();
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
     });
   </script>
 </body>
